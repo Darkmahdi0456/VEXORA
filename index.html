@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="VEXORA؛ بازار آنلاین خرید و فروش آسان و مطمئن">
+  <title>VEXORA | بازار آنلاین</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VEXORA">VEXORA<span>.</span></a>
+    <nav>
+      <a href="#categories">دسته‌بندی‌ها</a>
+      <a href="#listings">آگهی‌ها</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+    <button class="post-btn" id="openForm">＋ ثبت آگهی</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">بازار آنلاین VEXORA</p>
+        <h1>هر چیزی رو<br><span>پیدا کن!</span></h1>
+        <p class="subtitle">خرید و فروش آسان، سریع و مطمئن در یکجا.</p>
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="دنبال چی می‌گردی؟">
+          <button id="searchButton">جست‌وجو</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card card-one">V</div>
+        <div class="art-card card-two">MARKETPLACE</div>
+        <div class="art-circle"></div>
+        <strong>VEXORA</strong>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div><p class="eyebrow">همه‌چیز در دسترس تو</p><h2>دسته‌بندی‌ها</h2></div>
+        <span class="muted">دسته موردنظرت رو انتخاب کن</span>
+      </div>
+      <div class="categories">
+        <button class="category active" data-category="همه"><b>✦</b> همه آگهی‌ها</button>
+        <button class="category" data-category="موبایل"><b>▣</b> موبایل</button>
+        <button class="category" data-category="وسایل نقلیه"><b>◈</b> وسایل نقلیه</button>
+        <button class="category" data-category="خانه"><b>⌂</b> خانه و املاک</button>
+        <button class="category" data-category="دیجیتال"><b>⌘</b> دیجیتال</button>
+        <button class="category" data-category="خدمات"><b>✳</b> خدمات</button>
+      </div>
+    </section>
+
+    <section class="section" id="listings">
+      <div class="section-heading">
+        <div><p class="eyebrow">پیشنهادهای بازار</p><h2>آگهی‌های تازه</h2></div>
+        <span class="muted" id="resultCount"></span>
+      </div>
+      <div class="listing-grid" id="listingGrid">
+        <article class="listing" data-category="موبایل" data-title="گوشی هوشمند">
+          <div class="listing-image phone">▯</div><div class="listing-body"><span class="tag">موبایل</span><h3>گوشی هوشمند</h3><p>نمونه آگهی برای نمایش ظاهر سایت</p><strong>۱۲,۵۰۰,۰۰۰ تومان</strong></div>
+        </article>
+        <article class="listing" data-category="دیجیتال" data-title="لپ‌تاپ">
+          <div class="listing-image laptop">▱</div><div class="listing-body"><span class="tag">دیجیتال</span><h3>لپ‌تاپ</h3><p>نمونه آگهی برای نمایش ظاهر سایت</p><strong>۲۸,۰۰۰,۰۰۰ تومان</strong></div>
+        </article>
+        <article class="listing" data-category="وسایل نقلیه" data-title="دوچرخه">
+          <div class="listing-image bike">◉</div><div class="listing-body"><span class="tag">وسایل نقلیه</span><h3>دوچرخه</h3><p>نمونه آگهی برای نمایش ظاهر سایت</p><strong>۴,۲۰۰,۰۰۰ تومان</strong></div>
+        </article>
+      </div>
+      <p class="empty hidden" id="emptyState">آگهی‌ای پیدا نشد. عبارت دیگری جست‌وجو کن.</p>
+    </section>
+
+    <section class="cta" id="about">
+      <div><p class="eyebrow">شروع کن</p><h2>چیزی برای فروش داری؟</h2><p>آگهی خودت رو ثبت کن و به دیگران معرفی‌اش کن.</p></div>
+      <button class="post-btn" id="openFormBottom">ثبت آگهی رایگان</button>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#">VEXORA<span>.</span></a><p>بازار آنلاین خرید و فروش</p><small>© 2026 VEXORA. همه حقوق محفوظ است.</small></footer>
+
+  <dialog id="adDialog">
+    <form id="adForm" method="dialog">
+      <div class="dialog-head"><h2>ثبت آگهی آزمایشی</h2><button type="button" class="close" id="closeForm">×</button></div>
+      <label>عنوان آگهی<input id="adTitle" required maxlength="70" placeholder="مثلاً گوشی هوشمند"></label>
+      <label>دسته‌بندی<select id="adCategory"><option>موبایل</option><option>وسایل نقلیه</option><option>خانه</option><option>دیجیتال</option><option>خدمات</option></select></label>
+      <label>قیمت به تومان<input id="adPrice" required inputmode="numeric" placeholder="مثلاً ۱۲۰۰۰۰۰۰"></label>
+      <label>توضیحات<textarea id="adDescription" rows="3" maxlength="300" placeholder="توضیحات آگهی..."></textarea></label>
+      <button class="post-btn full" type="submit">افزودن آگهی</button>
+      <small class="form-note">این نسخه نمایشی است؛ آگهی فقط در همین مرورگر ذخیره می‌شود.</small>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
