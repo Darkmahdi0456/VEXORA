@@ -1,47 +1,206 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff"><title>VEXORA — بازار خرید و فروش</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>VEXORA | بازار آنلاین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="header">
- <a class="logo" href="#"><span class="logo-icon">V</span><span>VEXORA</span></a>
- <button class="city" id="cityBtn">⌖ <span>انتخاب شهر</span> <b>⌄</b></button>
- <nav><a class="active" href="#">آگهی‌ها</a><a href="#cats">دسته‌بندی‌ها</a><a href="#about">درباره ما</a></nav>
- <div class="header-actions"><button class="login" id="loginBtn">ورود</button><button class="post-btn" id="postBtn">＋ ثبت آگهی رایگان</button></div>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">V</span>
+    VEXORA
+  </a>
+
+  <nav id="navigation">
+    <a href="#home">خانه</a>
+    <a href="#categories">دسته‌بندی‌ها</a>
+    <a href="#listings">آگهی‌ها</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="ghost" id="profileBtn">حساب کاربری</button>
+    <button class="primary" id="openAd">＋ ثبت آگهی</button>
+    <button class="menu" id="menuBtn">☰</button>
+  </div>
 </header>
-<main>
+
+<main id="home">
+
 <section class="hero">
- <div class="hero-copy"><div class="pill"><i></i> بازار آنلاین VEXORA</div><h1>خرید و فروش<br><span>هوشمندانه‌تر.</span></h1><p>هر چیزی که لازم داری، نزدیک‌تر از چیزی که فکر می‌کنی.</p>
-  <div class="hero-actions"><button class="post-btn big" id="heroPost">＋ ثبت آگهی رایگان</button><a class="text-link" href="#listings">دیدن آگهی‌ها <b>←</b></a></div>
-  <div class="stats"><div><b>ساده</b><small>ثبت آگهی</small></div><div><b>سریع</b><small>جست‌وجو</small></div><div><b>رایگان</b><small>شروع کار</small></div></div>
- </div>
- <div class="hero-visual"><div class="visual-glow"></div><div class="float-tag tag-one">📱 موبایل و دیجیتال</div><div class="float-tag tag-two">🏠 خانه و املاک</div><div class="float-tag tag-three">🚗 خودرو</div><div class="phone-mock"><div class="phone-top"><span>VEXORA</span><span>•••</span></div><div class="phone-search">⌕ جست‌وجو در همه آگهی‌ها</div><div class="phone-tiles"><div>🏠<small>املاک</small></div><div>🚘<small>خودرو</small></div><div>📱<small>دیجیتال</small></div></div><div class="phone-list"><div class="mini-photo">📷</div><div><b>آگهی‌های تازه</b><small>پیشنهادهای جدید هر روز</small></div></div><div class="phone-list"><div class="mini-photo">🎮</div><div><b>کالای دیجیتال</b><small>انتخاب‌های جذاب</small></div></div></div></div>
+  <div class="hero-copy">
+    <div class="eyebrow">● بازار آنلاین نسل جدید</div>
+
+    <h1>
+      هر چیزی که<br>
+      <span>دنبالش هستی.</span>
+    </h1>
+
+    <p>
+      خرید و فروش ساده‌تر، سریع‌تر و هوشمندتر؛
+      همه‌چیز در یک جای متفاوت.
+    </p>
+
+    <div class="hero-search">
+      <span>⌕</span>
+      <input id="searchInput" placeholder="دنبال چی می‌گردی؟">
+      <button id="searchBtn">جست‌وجو</button>
+    </div>
+
+    <div class="hero-stats">
+      <div><b id="adCount">۰</b><small>آگهی ثبت‌شده</small></div>
+      <div><b>۲۴/۷</b><small>همیشه در دسترس</small></div>
+      <div><b>VEXORA</b><small>بازار هوشمند</small></div>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="orb orb1"></div>
+    <div class="glass-card">
+      <div class="glass-top">
+        <span>VEXORA MARKET</span>
+        <span class="live">● LIVE</span>
+      </div>
+      <div class="big-v">V</div>
+      <div class="glass-bottom">
+        <b>خرید هوشمند</b>
+        <span>تجربه‌ای متفاوت از آگهی</span>
+      </div>
+    </div>
+    <div class="float-tag">✦ سریع و آسان</div>
+  </div>
 </section>
-<section class="search-wrap"><div class="search-label">دنبال چی می‌گردی؟</div><div class="search-bar"><span class="search-icon">⌕</span><input id="searchInput" placeholder="مثلاً گوشی، آپارتمان، ماشین..."><select id="categoryFilter"><option value="">همه دسته‌ها</option><option>املاک</option><option>وسایل نقلیه</option><option>کالای دیجیتال</option><option>خانه و آشپزخانه</option><option>خدمات</option><option>استخدام</option><option>سرگرمی</option><option>شخصی</option></select><button id="searchBtn">جست‌وجو</button></div><div class="search-hint">پیشنهاد: نام کالا یا شهر را وارد کن</div></section>
-<section class="section" id="cats"><div class="section-title"><div><small>دسته‌بندی‌ها</small><h2>از کجا شروع کنیم؟</h2></div><span>دسته موردنظرت رو انتخاب کن</span></div><div class="category-grid">
-<button class="category" data-cat="املاک"><span>🏠</span><b>املاک</b><small>خانه، آپارتمان، زمین</small></button>
-<button class="category" data-cat="وسایل نقلیه"><span>🚘</span><b>وسایل نقلیه</b><small>خودرو، موتور، قطعات</small></button>
-<button class="category" data-cat="کالای دیجیتال"><span>📱</span><b>کالای دیجیتال</b><small>موبایل، لپ‌تاپ، تبلت</small></button>
-<button class="category" data-cat="خانه و آشپزخانه"><span>🛋️</span><b>خانه و آشپزخانه</b><small>لوازم و وسایل خانه</small></button>
-<button class="category" data-cat="خدمات"><span>🧰</span><b>خدمات</b><small>تعمیرات و خدمات</small></button>
-<button class="category" data-cat="استخدام"><span>💼</span><b>استخدام</b><small>کار و فرصت شغلی</small></button>
-<button class="category" data-cat="سرگرمی"><span>🎮</span><b>سرگرمی</b><small>بازی، ورزش، هنر</small></button>
-<button class="category" data-cat="شخصی"><span>⌚</span><b>وسایل شخصی</b><small>پوشاک و اکسسوری</small></button>
-</div></section>
-<section class="section listings-section" id="listings"><div class="section-title"><div><small>ویترین VEXORA</small><h2>آگهی‌های تازه</h2></div><div class="listing-tools"><button class="filter-chip active" data-sort="new">جدیدترین</button><button class="filter-chip" data-sort="price">قیمت‌دارها</button><button class="filter-chip" id="favOnly">♡ علاقه‌مندی‌ها</button></div></div><div class="listing-grid" id="listingGrid"></div><div class="empty" id="emptyState" hidden>چیزی پیدا نکردیم؛ جست‌وجو یا فیلتر رو تغییر بده.</div></section>
-<section class="cta" id="about"><div><small>شروع کن، ساده‌ست</small><h2>چیزی برای فروش داری؟</h2><p>آگهی‌ات رو رایگان ثبت کن و به خریدارها معرفی شو.</p></div><button class="post-btn big" id="ctaPost">＋ ثبت آگهی</button></section>
+
+<section class="section" id="categories">
+  <div class="section-head">
+    <div>
+      <span class="kicker">دسته‌بندی‌ها</span>
+      <h2>از کجا شروع کنیم؟</h2>
+    </div>
+  </div>
+  <div class="categories" id="categoryList"></div>
+</section>
+
+<section class="section listings-section" id="listings">
+  <div class="section-head">
+    <div>
+      <span class="kicker">ویترین VEXORA</span>
+      <h2>آگهی‌های تازه</h2>
+    </div>
+
+    <div class="filters">
+      <select id="sortSelect">
+        <option value="new">جدیدترین</option>
+        <option value="cheap">ارزان‌ترین</option>
+        <option value="expensive">گران‌ترین</option>
+      </select>
+
+      <select id="citySelect">
+        <option value="">همه شهرها</option>
+        <option>تهران</option>
+        <option>مشهد</option>
+        <option>اصفهان</option>
+        <option>شیراز</option>
+        <option>تبریز</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="chips">
+    <button class="chip selected" data-filter="همه">همه آگهی‌ها</button>
+    <button class="chip" data-filter="ویژه">ویژه</button>
+    <button class="chip" data-filter="فوری">فوری</button>
+  </div>
+
+  <div class="listing-grid" id="listingGrid"></div>
+  <div class="empty hidden" id="emptyState">آگهی‌ای پیدا نشد.</div>
+</section>
+
+<section class="cta">
+  <div>
+    <span class="kicker">شروع کن</span>
+    <h2>چیزی برای فروش داری؟</h2>
+    <p>آگهی‌ات را ثبت کن و به خریداران معرفی شو.</p>
+  </div>
+  <button class="primary large" id="ctaAd">＋ ثبت آگهی رایگان</button>
+</section>
+
 </main>
-<footer><a class="logo" href="#"><span class="logo-icon">V</span><span>VEXORA</span></a><p>بازار آنلاین خرید و فروش</p><small>نسخه نمایشی — برای انتشار عمومی آگهی‌ها به سرور نیاز است.</small></footer>
-<div class="modal" id="adModal"><div class="modal-card"><button class="x" id="closeAd">×</button><small>VEXORA / آگهی جدید</small><h2>ثبت آگهی رایگان</h2><form id="adForm">
-<label>عنوان آگهی<input id="adTitle" required maxlength="70" placeholder="مثلاً گوشی سامسونگ تمیز"></label>
-<div class="two"><label>دسته‌بندی<select id="adCategory" required><option value="">انتخاب دسته</option><option>املاک</option><option>وسایل نقلیه</option><option>کالای دیجیتال</option><option>خانه و آشپزخانه</option><option>خدمات</option><option>استخدام</option><option>سرگرمی</option><option>شخصی</option></select></label><label>قیمت به تومان<input id="adPrice" inputmode="numeric" placeholder="توافقی یا مبلغ"></label></div>
-<label>شهر / محله<input id="adLocation" required maxlength="50" placeholder="مثلاً تهران، ونک"></label>
-<label>توضیحات<textarea id="adDescription" required rows="4" maxlength="700" placeholder="ویژگی‌ها و جزئیات آگهی..."></textarea></label>
-<label>عکس آگهی<input id="adPhoto" type="file" accept="image/*"></label><button class="submit" type="submit">ثبت آگهی</button><p class="fineprint">در نسخه فعلی، آگهی فقط روی همین مرورگر ذخیره می‌شود.</p></form></div></div>
-<div class="modal" id="detailModal"><div class="modal-card detail-card"><button class="x" id="closeDetail">×</button><div id="detailContent"></div></div></div>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-mark">V</span> VEXORA</a>
+  <span>بازار آنلاین خرید و فروش</span>
+  <span>© ۲۰۲۶ VEXORA</span>
+</footer>
+
+<!-- فرم ثبت آگهی -->
+<div class="modal hidden" id="adModal">
+  <div class="modal-box">
+    <button class="close" data-close="adModal">×</button>
+    <span class="kicker">فروش سریع‌تر</span>
+    <h2>ثبت آگهی جدید</h2>
+
+    <form id="adForm">
+      <label>
+        عنوان آگهی
+        <input required maxlength="70" id="titleField">
+      </label>
+
+      <div class="form-row">
+        <label>
+          دسته‌بندی
+          <select id="categoryField" required></select>
+        </label>
+
+        <label>
+          شهر
+          <select id="adCity" required>
+            <option value="">انتخاب شهر</option>
+            <option>تهران</option>
+            <option>مشهد</option>
+            <option>اصفهان</option>
+            <option>شیراز</option>
+            <option>تبریز</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        قیمت (تومان)
+        <input required type="number" min="0" id="priceField">
+      </label>
+
+      <label>
+        توضیحات
+        <textarea required maxlength="800" id="descField" rows="4"></textarea>
+      </label>
+
+      <label class="upload">
+        تصویر آگهی
+        <input type="file" id="imageField" accept="image/*">
+        <span>＋ انتخاب تصویر</span>
+      </label>
+
+      <button class="primary full" type="submit">ثبت آگهی</button>
+    </form>
+  </div>
+</div>
+
+<!-- جزئیات آگهی -->
+<div class="modal hidden" id="detailModal">
+  <div class="modal-box detail-box">
+    <button class="close" data-close="detailModal">×</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
-<script src="script.js"></script>
-</body></html>
+
+<script src="app.js"></script>
+</body>
+</html>
