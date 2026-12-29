@@ -1,689 +1,982 @@
-/* =====================================
-   VEXORA - Marketplace
-   Complete JavaScript
-===================================== */
-
 "use strict";
 
-const VEXORA = {
-    storageKey: "vexora_listings",
-    favoritesKey: "vexora_favorites",
+/* =========================================
+   VEXORA MARKETPLACE
+   Complete JavaScript
+========================================= */
 
-    demoListings: [
-        {
-            id: 1,
-            title: "گوشی سامسونگ Galaxy S24 Ultra",
-            price: 65000000,
-            city: "تهران",
-            category: "موبایل",
-            description: "گوشی سالم و تمیز، همراه با لوازم جانبی.",
-            image: "",
-            date: Date.now() - 100000
-        },
-        {
-            id: 2,
-            title: "لپ‌تاپ ASUS Gaming",
-            price: 48000000,
-            city: "اصفهان",
-            category: "کامپیوتر",
-            description: "مناسب بازی و کارهای حرفه‌ای.",
-            image: "",
-            date: Date.now() - 200000
-        },
-        {
-            id: 3,
-            title: "دوچرخه کوهستان",
-            price: 8500000,
-            city: "شیراز",
-            category: "ورزشی",
-            description: "دوچرخه سالم با وضعیت مناسب.",
-            image: "",
-            date: Date.now() - 300000
-        },
-        {
-            id: 4,
-            title: "هدفون بی‌سیم",
-            price: 2200000,
-            city: "مشهد",
-            category: "لوازم جانبی",
-            description: "هدفون بی‌سیم با کیفیت صدای خوب.",
-            image: "",
-            date: Date.now() - 400000
-        }
-    ]
+const VEXORA = {
+  storageKey: "vexora_listings_v3",
+  favoritesKey: "vexora_favorites_v3",
+  myAdsKey: "vexora_my_ads_v3",
+
+  categories: [
+    { name: "موبایل", icon: "📱" },
+    { name: "کامپیوتر", icon: "💻" },
+    { name: "لوازم جانبی", icon: "🎧" },
+    { name: "خانه و آشپزخانه", icon: "🏠" },
+    { name: "وسایل نقلیه", icon: "🚗" },
+    { name: "ورزشی", icon: "⚽" },
+    { name: "پوشاک", icon: "👕" },
+    { name: "کتاب و آموزش", icon: "📚" },
+    { name: "سایر", icon: "📦" }
+  ],
+
+  demoListings: [
+    {
+      id: 1001,
+      title: "گوشی سامسونگ Galaxy S24 Ultra",
+      price: 65000000,
+      city: "تهران",
+      category: "موبایل",
+      description: "گوشی سالم و تمیز، همراه با لوازم جانبی. برای اطلاعات بیشتر از جزئیات آگهی استفاده کنید.",
+      image: "",
+      date: Date.now() - 100000,
+      featured: true,
+      urgent: false,
+      owner: false
+    },
+    {
+      id: 1002,
+      title: "لپ‌تاپ ASUS Gaming",
+      price: 48000000,
+      city: "اصفهان",
+      category: "کامپیوتر",
+      description: "مناسب بازی و کارهای حرفه‌ای. وضعیت دستگاه مناسب است.",
+      image: "",
+      date: Date.now() - 200000,
+      featured: false,
+      urgent: true,
+      owner: false
+    },
+    {
+      id: 1003,
+      title: "دوچرخه کوهستان",
+      price: 8500000,
+      city: "شیراز",
+      category: "ورزشی",
+      description: "دوچرخه کوهستان با وضعیت مناسب.",
+      image: "",
+      date: Date.now() - 300000,
+      featured: false,
+      urgent: false,
+      owner: false
+    },
+    {
+      id: 1004,
+      title: "هدفون بی‌سیم",
+      price: 2200000,
+      city: "مشهد",
+      category: "لوازم جانبی",
+      description: "هدفون بی‌سیم با کیفیت صدای مناسب.",
+      image: "",
+      date: Date.now() - 400000,
+      featured: true,
+      urgent: false,
+      owner: false
+    },
+    {
+      id: 1005,
+      title: "میز کار مدرن",
+      price: 3200000,
+      city: "کرج",
+      category: "خانه و آشپزخانه",
+      description: "میز کار مناسب اتاق و دفتر.",
+      image: "",
+      date: Date.now() - 500000,
+      featured: false,
+      urgent: false,
+      owner: false
+    },
+    {
+      id: 1006,
+      title: "کتاب‌های آموزشی",
+      price: 750000,
+      city: "تهران",
+      category: "کتاب و آموزش",
+      description: "مجموعه کتاب‌های آموزشی در وضعیت مناسب.",
+      image: "",
+      date: Date.now() - 600000,
+      featured: false,
+      urgent: true,
+      owner: false
+    },
+    {
+      id: 1007,
+      title: "کفش ورزشی",
+      price: 1800000,
+      city: "تبریز",
+      category: "پوشاک",
+      description: "کفش ورزشی مناسب استفاده روزمره.",
+      image: "",
+      date: Date.now() - 700000,
+      featured: false,
+      urgent: false,
+      owner: false
+    },
+    {
+      id: 1008,
+      title: "خودروی سواری",
+      price: 450000000,
+      city: "تهران",
+      category: "وسایل نقلیه",
+      description: "آگهی نمونه برای نمایش امکانات VEXORA.",
+      image: "",
+      date: Date.now() - 800000,
+      featured: true,
+      urgent: false,
+      owner: false
+    }
+  ]
 };
+
+/* =========================================
+   STATE
+========================================= */
 
 let listings = loadListings();
 let favorites = loadFavorites();
+let myAds = loadMyAds();
 
 let activeCategory = "همه";
+let activeFilter = "همه";
 let showFavoritesOnly = false;
 let selectedImage = "";
+let toastTimer = null;
 
-/* ---------- Helpers ---------- */
+/* =========================================
+   HELPERS
+========================================= */
 
 function $(selector) {
-    return document.querySelector(selector);
+  return document.querySelector(selector);
 }
 
 function $$(selector) {
-    return document.querySelectorAll(selector);
+  return [...document.querySelectorAll(selector)];
+}
+
+function loadJSON(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    return fallback;
+  }
 }
 
 function loadListings() {
-    try {
-        const saved = localStorage.getItem(VEXORA.storageKey);
-        return saved ? JSON.parse(saved) : VEXORA.demoListings;
-    } catch (error) {
-        return VEXORA.demoListings;
-    }
+  const saved = loadJSON(VEXORA.storageKey, null);
+
+  if (Array.isArray(saved)) {
+    return saved;
+  }
+
+  return [...VEXORA.demoListings];
 }
 
 function loadFavorites() {
-    try {
-        return JSON.parse(
-            localStorage.getItem(VEXORA.favoritesKey) || "[]"
-        );
-    } catch (error) {
-        return [];
-    }
+  const result = loadJSON(VEXORA.favoritesKey, []);
+  return Array.isArray(result) ? result : [];
+}
+
+function loadMyAds() {
+  const result = loadJSON(VEXORA.myAdsKey, []);
+  return Array.isArray(result) ? result : [];
 }
 
 function saveData() {
+  try {
     localStorage.setItem(
-        VEXORA.storageKey,
-        JSON.stringify(listings)
+      VEXORA.storageKey,
+      JSON.stringify(listings)
     );
 
     localStorage.setItem(
-        VEXORA.favoritesKey,
-        JSON.stringify(favorites)
+      VEXORA.favoritesKey,
+      JSON.stringify(favorites)
     );
+
+    localStorage.setItem(
+      VEXORA.myAdsKey,
+      JSON.stringify(myAds)
+    );
+
+    return true;
+  } catch (error) {
+    notify("فضای ذخیره‌سازی مرورگر کافی نیست.");
+    return false;
+  }
 }
 
 function money(value) {
-    return Number(value || 0).toLocaleString("fa-IR") + " تومان";
+  return Number(value || 0).toLocaleString("fa-IR") + " تومان";
+}
+
+function faNumber(value) {
+  return Number(value || 0).toLocaleString("fa-IR");
 }
 
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function (char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-    });
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
 function notify(message) {
-    let toast = $("#vexora-toast");
+  const toast = $("#toast");
 
-    if (!toast) {
-        toast = document.createElement("div");
-        toast.id = "vexora-toast";
-        toast.style.cssText = `
-            position:fixed;
-            bottom:25px;
-            right:50%;
-            transform:translateX(50%);
-            background:#171717;
-            color:white;
-            padding:13px 22px;
-            border-radius:12px;
-            z-index:99999;
-            font-size:14px;
-            box-shadow:0 5px 25px #0003;
-            max-width:90%;
-            text-align:center;
-        `;
-        document.body.appendChild(toast);
-    }
+  if (!toast) return;
 
-    toast.textContent = message;
-    toast.style.display = "block";
+  toast.textContent = message;
+  toast.classList.add("show");
 
-    clearTimeout(window.vexoraToastTimer);
+  clearTimeout(toastTimer);
 
-    window.vexoraToastTimer = setTimeout(() => {
-        toast.style.display = "none";
-    }, 2500);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
 }
 
-/* ---------- Listing Rendering ---------- */
+function openModal(id) {
+  const modal = document.getElementById(id);
+
+  if (!modal) return;
+
+  modal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+
+  if (!modal) return;
+
+  modal.classList.add("hidden");
+
+  if (!$(".modal:not(.hidden)")) {
+    document.body.classList.remove("modal-open");
+  }
+}
+
+function closeAllModals() {
+  $$(".modal").forEach(modal => {
+    modal.classList.add("hidden");
+  });
+
+  document.body.classList.remove("modal-open");
+}
+
+/* =========================================
+   CATEGORIES
+========================================= */
+
+function renderCategories() {
+  const container = $("#categoryList");
+  const categoryField = $("#categoryField");
+
+  if (!container || !categoryField) return;
+
+  container.innerHTML = `
+    <button class="category ${activeCategory === "همه" ? "active" : ""}"
+      data-category="همه">
+      <div class="cat-icon">✦</div>
+      <b>همه آگهی‌ها</b>
+      <small>${faNumber(listings.length)} آگهی</small>
+    </button>
+
+    ${VEXORA.categories.map(category => {
+      const count = listings.filter(
+        item => item.category === category.name
+      ).length;
+
+      return `
+        <button class="category ${activeCategory === category.name ? "active" : ""}"
+          data-category="${escapeHTML(category.name)}">
+
+          <div class="cat-icon">${category.icon}</div>
+
+          <b>${escapeHTML(category.name)}</b>
+
+          <small>${faNumber(count)} آگهی</small>
+        </button>
+      `;
+    }).join("")}
+  `;
+
+  categoryField.innerHTML = `
+    <option value="">انتخاب دسته‌بندی</option>
+    ${VEXORA.categories.map(category => `
+      <option value="${escapeHTML(category.name)}">
+        ${escapeHTML(category.name)}
+      </option>
+    `).join("")}
+  `;
+}
+
+/* =========================================
+   LISTING FILTERS
+========================================= */
+
+function getFilteredListings() {
+  const search = ($("#searchInput")?.value || "")
+    .trim()
+    .toLowerCase();
+
+  const city = $("#citySelect")?.value || "";
+  const sort = $("#sortSelect")?.value || "new";
+
+  let result = [...listings];
+
+  if (activeCategory !== "همه") {
+    result = result.filter(
+      item => item.category === activeCategory
+    );
+  }
+
+  if (search) {
+    result = result.filter(item => {
+      const text = [
+        item.title,
+        item.description,
+        item.category,
+        item.city
+      ].join(" ").toLowerCase();
+
+      return text.includes(search);
+    });
+  }
+
+  if (city) {
+    result = result.filter(item => item.city === city);
+  }
+
+  if (activeFilter === "ویژه") {
+    result = result.filter(item => item.featured);
+  }
+
+  if (activeFilter === "فوری") {
+    result = result.filter(item => item.urgent);
+  }
+
+  if (activeFilter === "favorites" || showFavoritesOnly) {
+    result = result.filter(
+      item => favorites.includes(item.id)
+    );
+  }
+
+  if (sort === "cheap") {
+    result.sort((a, b) => a.price - b.price);
+  } else if (sort === "expensive") {
+    result.sort((a, b) => b.price - a.price);
+  } else {
+    result.sort((a, b) => b.date - a.date);
+  }
+
+  return result;
+}
+
+/* =========================================
+   RENDER LISTINGS
+========================================= */
 
 function renderListings() {
-    const container =
-        $("#listings") ||
-        $("#products") ||
-        $("#adsContainer") ||
-        $(".listings-grid") ||
-        $(".products-grid");
+  const container = $("#listingGrid");
+  const empty = $("#emptyState");
 
-    if (!container) {
-        console.warn("VEXORA: محل نمایش آگهی‌ها پیدا نشد.");
-        return;
-    }
+  if (!container || !empty) return;
 
-    const searchValue = (
-        $("#searchInput")?.value ||
-        $("#search")?.value ||
-        ""
-    ).trim().toLowerCase();
+  const result = getFilteredListings();
 
-    const cityValue =
-        $("#cityFilter")?.value ||
-        $("#city")?.value ||
-        "همه";
-
-    const sortValue =
-        $("#sortFilter")?.value ||
-        $("#sort")?.value ||
-        "newest";
-
-    let result = [...listings];
-
-    if (activeCategory !== "همه") {
-        result = result.filter(
-            item => item.category === activeCategory
-        );
-    }
-
-    if (searchValue) {
-        result = result.filter(item => {
-            const text = (
-                item.title + " " +
-                item.description + " " +
-                item.category + " " +
-                item.city
-            ).toLowerCase();
-
-            return text.includes(searchValue);
-        });
-    }
-
-    if (cityValue !== "همه" && cityValue !== "") {
-        result = result.filter(
-            item => item.city === cityValue
-        );
-    }
-
-    if (showFavoritesOnly) {
-        result = result.filter(
-            item => favorites.includes(item.id)
-        );
-    }
-
-    if (sortValue === "cheap") {
-        result.sort((a, b) => a.price - b.price);
-    } else if (sortValue === "expensive") {
-        result.sort((a, b) => b.price - a.price);
-    } else {
-        result.sort((a, b) => b.date - a.date);
-    }
-
-    if (result.length === 0) {
-        container.innerHTML = `
-            <div class="vexora-empty">
-                <h3>آگهی‌ای پیدا نشد!</h3>
-                <p>عبارت جستجو یا فیلترها را تغییر بده.</p>
-            </div>
-        `;
-        updateCounters();
-        return;
-    }
+  if (result.length === 0) {
+    container.innerHTML = "";
+    empty.classList.remove("hidden");
+  } else {
+    empty.classList.add("hidden");
 
     container.innerHTML = result.map(item => {
-        const isFavorite = favorites.includes(item.id);
+      const isFavorite = favorites.includes(item.id);
 
-        return `
-            <article class="listing-card" data-id="${item.id}">
-                <div class="listing-image">
-                    ${
-                        item.image
-                        ? `<img src="${escapeHTML(item.image)}"
-                             alt="${escapeHTML(item.title)}">`
-                        : `<div class="image-placeholder">VEXORA</div>`
-                    }
+      const imageHTML = item.image
+        ? `
+          <img
+            src="${escapeHTML(item.image)}"
+            alt="${escapeHTML(item.title)}"
+            loading="lazy">
+        `
+        : `<div class="image-placeholder">VEXORA</div>`;
 
-                    <button
-                        class="favorite-btn ${isFavorite ? "active" : ""}"
-                        data-favorite="${item.id}"
-                        aria-label="علاقه‌مندی">
-                        ${isFavorite ? "♥" : "♡"}
-                    </button>
-                </div>
+      let badge = "";
 
-                <div class="listing-info">
-                    <span class="listing-category">
-                        ${escapeHTML(item.category)}
-                    </span>
+      if (item.urgent) {
+        badge = `<span class="listing-badge">فوری</span>`;
+      } else if (item.featured) {
+        badge = `<span class="listing-badge">✦ ویژه</span>`;
+      }
 
-                    <h3>${escapeHTML(item.title)}</h3>
+      return `
+        <article class="listing-card" data-card="${item.id}">
 
-                    <p class="listing-price">
-                        ${money(item.price)}
-                    </p>
+          <div class="listing-image">
+            ${imageHTML}
 
-                    <div class="listing-meta">
-                        <span>${escapeHTML(item.city)}</span>
-                        <span>${new Date(item.date).toLocaleDateString("fa-IR")}</span>
-                    </div>
+            ${badge}
 
-                    <button class="details-btn"
-                        data-details="${item.id}">
-                        مشاهده آگهی
-                    </button>
-                </div>
-            </article>
-        `;
+            <button
+              class="favorite-btn ${isFavorite ? "active" : ""}"
+              data-favorite="${item.id}"
+              aria-label="علاقه‌مندی">
+
+              ${isFavorite ? "♥" : "♡"}
+
+            </button>
+          </div>
+
+          <div class="listing-info">
+
+            <span class="listing-category">
+              ${escapeHTML(item.category)}
+            </span>
+
+            <h3>${escapeHTML(item.title)}</h3>
+
+            <p class="listing-price">
+              ${money(item.price)}
+            </p>
+
+            <div class="listing-meta">
+              <span>⌖ ${escapeHTML(item.city)}</span>
+              <span>${new Date(item.date).toLocaleDateString("fa-IR")}</span>
+            </div>
+
+            <button class="details-btn" data-details="${item.id}">
+              مشاهده جزئیات
+            </button>
+
+          </div>
+        </article>
+      `;
     }).join("");
+  }
 
-    updateCounters();
+  updateCounters();
 }
 
-/* ---------- Details ---------- */
+/* =========================================
+   COUNTERS
+========================================= */
+
+function updateCounters() {
+  const adCount = $("#adCount");
+  const profileAds = $("#profileAds");
+  const profileFavorites = $("#profileFavorites");
+
+  if (adCount) {
+    adCount.textContent = faNumber(listings.length);
+  }
+
+  if (profileAds) {
+    profileAds.textContent = faNumber(myAds.length);
+  }
+
+  if (profileFavorites) {
+    profileFavorites.textContent = faNumber(favorites.length);
+  }
+}
+
+/* =========================================
+   DETAILS MODAL
+========================================= */
 
 function showDetails(id) {
-    const item = listings.find(
-        listing => listing.id === Number(id)
-    );
+  const item = listings.find(
+    listing => listing.id === Number(id)
+  );
 
-    if (!item) return;
+  if (!item) {
+    notify("این آگهی پیدا نشد.");
+    return;
+  }
 
-    const oldModal = $("#vexora-details");
-    if (oldModal) oldModal.remove();
+  const container = $("#detailContent");
 
-    const modal = document.createElement("div");
-    modal.id = "vexora-details";
+  const imageHTML = item.image
+    ? `
+      <img class="detail-image"
+        src="${escapeHTML(item.image)}"
+        alt="${escapeHTML(item.title)}">
+    `
+    : `<div class="detail-placeholder">VEXORA</div>`;
 
-    modal.style.cssText = `
-        position:fixed;
-        inset:0;
-        background:#000b;
-        z-index:9999;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:18px;
-        overflow:auto;
-    `;
+  container.innerHTML = `
+    ${imageHTML}
 
-    modal.innerHTML = `
-        <div style="
-            background:white;
-            color:#171717;
-            width:100%;
-            max-width:480px;
-            border-radius:18px;
-            padding:22px;
-            max-height:90vh;
-            overflow:auto;
-            direction:rtl;
-        ">
-            <button id="closeDetails"
-                style="float:left;border:0;background:#eee;
-                border-radius:8px;padding:8px 13px;">
-                بستن
-            </button>
+    <span class="detail-category">
+      ${escapeHTML(item.category)}
+    </span>
 
-            ${
-                item.image
-                ? `<img src="${escapeHTML(item.image)}"
-                    style="width:100%;height:220px;
-                    object-fit:cover;border-radius:12px;">`
-                : `<div style="height:150px;background:#eee;
-                    display:grid;place-items:center;
-                    border-radius:12px;">VEXORA</div>`
-            }
+    <h2 class="detail-title">
+      ${escapeHTML(item.title)}
+    </h2>
 
-            <h2>${escapeHTML(item.title)}</h2>
+    <div class="detail-price">
+      ${money(item.price)}
+    </div>
 
-            <h3 style="color:#639b00;">
-                ${money(item.price)}
-            </h3>
+    <div class="detail-meta">
+      <span>⌖ ${escapeHTML(item.city)}</span>
+      <span>◷ ${new Date(item.date).toLocaleDateString("fa-IR")}</span>
+      ${item.urgent ? "<span>⚡ آگهی فوری</span>" : ""}
+      ${item.featured ? "<span>✦ آگهی ویژه</span>" : ""}
+    </div>
 
-            <p><b>شهر:</b> ${escapeHTML(item.city)}</p>
-            <p><b>دسته‌بندی:</b> ${escapeHTML(item.category)}</p>
+    <h4>توضیحات آگهی</h4>
 
-            <hr>
+    <p class="detail-desc">
+      ${escapeHTML(item.description)}
+    </p>
 
-            <p>${escapeHTML(item.description)}</p>
+    <button class="primary detail-contact" id="contactSeller">
+      ارتباط با فروشنده
+    </button>
+  `;
 
-            <button id="contactSeller"
-                style="width:100%;padding:14px;
-                background:#b7f34a;border:0;
-                border-radius:10px;font-weight:bold;">
-                ارتباط با فروشنده
-            </button>
-        </div>
-    `;
+  openModal("detailModal");
 
-    document.body.appendChild(modal);
-
-    $("#closeDetails").onclick = () => modal.remove();
-
-    modal.addEventListener("click", event => {
-        if (event.target === modal) modal.remove();
-    });
-
-    $("#contactSeller").onclick = () => {
-        notify("بخش گفت‌وگو در نسخه فعلی فعال نیست.");
-    };
+  $("#contactSeller").onclick = () => {
+    notify("گفت‌وگوی آنلاین در نسخه بعدی اضافه می‌شود.");
+  };
 }
 
-/* ---------- Favorites ---------- */
+/* =========================================
+   FAVORITES
+========================================= */
 
 function toggleFavorite(id) {
-    id = Number(id);
+  id = Number(id);
 
-    if (favorites.includes(id)) {
-        favorites = favorites.filter(item => item !== id);
-        notify("از علاقه‌مندی‌ها حذف شد.");
-    } else {
-        favorites.push(id);
-        notify("به علاقه‌مندی‌ها اضافه شد.");
-    }
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+    notify("از علاقه‌مندی‌ها حذف شد.");
+  } else {
+    favorites.push(id);
+    notify("به علاقه‌مندی‌ها اضافه شد.");
+  }
 
-    saveData();
-    renderListings();
+  saveData();
+  renderListings();
 }
 
-/* ---------- Add Listing ---------- */
+function toggleFavoritesPage() {
+  showFavoritesOnly = !showFavoritesOnly;
+
+  activeFilter = showFavoritesOnly
+    ? "favorites"
+    : "همه";
+
+  updateChips();
+  renderListings();
+
+  document.querySelector("#listings")
+    ?.scrollIntoView({ behavior: "smooth" });
+}
+
+/* =========================================
+   ADD LISTING
+========================================= */
 
 function openAddListing() {
-    const modal = document.createElement("div");
+  selectedImage = "";
 
-    modal.id = "vexora-add-modal";
+  $("#adForm").reset();
+  $("#uploadText").textContent = "انتخاب تصویر آگهی";
 
-    modal.style.cssText = `
-        position:fixed;
-        inset:0;
-        background:#000b;
-        z-index:10000;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        padding:15px;
-        overflow:auto;
-    `;
-
-    modal.innerHTML = `
-        <form id="addListingForm" style="
-            background:white;
-            color:#171717;
-            padding:22px;
-            border-radius:18px;
-            width:100%;
-            max-width:450px;
-            direction:rtl;
-            max-height:90vh;
-            overflow:auto;
-        ">
-            <h2>ثبت آگهی جدید</h2>
-
-            <label>عنوان آگهی</label>
-            <input id="newTitle" required maxlength="80"
-                placeholder="مثلاً گوشی سامسونگ"
-                style="width:100%;padding:12px;margin:8px 0 15px;">
-
-            <label>قیمت به تومان</label>
-            <input id="newPrice" type="number" min="0"
-                required placeholder="مثلاً 15000000"
-                style="width:100%;padding:12px;margin:8px 0 15px;">
-
-            <label>شهر</label>
-            <select id="newCity" required
-                style="width:100%;padding:12px;margin:8px 0 15px;">
-                <option value="">انتخاب شهر</option>
-                <option>تهران</option>
-                <option>مشهد</option>
-                <option>اصفهان</option>
-                <option>شیراز</option>
-                <option>تبریز</option>
-                <option>کرج</option>
-                <option>اهواز</option>
-                <option>قم</option>
-                <option>رشت</option>
-                <option>سایر</option>
-            </select>
-
-            <label>دسته‌بندی</label>
-            <select id="newCategory" required
-                style="width:100%;padding:12px;margin:8px 0 15px;">
-                <option value="">انتخاب دسته‌بندی</option>
-                <option>موبایل</option>
-                <option>کامپیوتر</option>
-                <option>لوازم جانبی</option>
-                <option>خانه و آشپزخانه</option>
-                <option>وسایل نقلیه</option>
-                <option>ورزشی</option>
-                <option>پوشاک</option>
-                <option>سایر</option>
-            </select>
-
-            <label>توضیحات</label>
-            <textarea id="newDescription" required maxlength="1000"
-                placeholder="توضیحات آگهی..."
-                style="width:100%;padding:12px;
-                margin:8px 0 15px;min-height:90px;"></textarea>
-
-            <label>تصویر آگهی</label>
-            <input id="newImage" type="file" accept="image/*"
-                style="width:100%;margin:12px 0;">
-
-            <div style="display:flex;gap:10px;margin-top:18px;">
-                <button type="submit"
-                    style="flex:1;padding:13px;background:#b7f34a;
-                    border:0;border-radius:10px;font-weight:bold;">
-                    ثبت آگهی
-                </button>
-
-                <button type="button" id="cancelAdd"
-                    style="padding:13px;border:0;
-                    border-radius:10px;background:#eee;">
-                    انصراف
-                </button>
-            </div>
-        </form>
-    `;
-
-    document.body.appendChild(modal);
-
-    $("#cancelAdd").onclick = () => modal.remove();
-
-    modal.addEventListener("click", event => {
-        if (event.target === modal) modal.remove();
-    });
-
-    $("#addListingForm").addEventListener("submit", async event => {
-        event.preventDefault();
-
-        const title = $("#newTitle").value.trim();
-        const price = Number($("#newPrice").value);
-        const city = $("#newCity").value;
-        const category = $("#newCategory").value;
-        const description = $("#newDescription").value.trim();
-        const file = $("#newImage").files[0];
-
-        if (!title || !price || price < 0 ||
-            !city || !category || !description) {
-            notify("لطفاً اطلاعات را کامل وارد کن.");
-            return;
-        }
-
-        let image = "";
-
-        if (file) {
-            if (!file.type.startsWith("image/")) {
-                notify("فایل انتخاب‌شده تصویر نیست.");
-                return;
-            }
-
-            if (file.size > 2 * 1024 * 1024) {
-                notify("حجم تصویر باید کمتر از ۲ مگابایت باشد.");
-                return;
-            }
-
-            image = await readImage(file);
-        }
-
-        const newListing = {
-            id: Date.now(),
-            title,
-            price,
-            city,
-            category,
-            description,
-            image,
-            date: Date.now()
-        };
-
-        listings.unshift(newListing);
-
-        try {
-            saveData();
-        } catch (error) {
-            listings.shift();
-            notify("فضای ذخیره‌سازی کافی نیست. تصویر کوچک‌تری انتخاب کن.");
-            return;
-        }
-
-        modal.remove();
-        renderListings();
-        notify("آگهی با موفقیت ثبت شد.");
-    });
+  openModal("adModal");
 }
 
 function readImage(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
 
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
 
-        reader.readAsDataURL(file);
-    });
+    reader.readAsDataURL(file);
+  });
 }
 
-/* ---------- Search and Filters ---------- */
+async function submitListing(event) {
+  event.preventDefault();
+
+  const title = $("#titleField").value.trim();
+  const category = $("#categoryField").value;
+  const city = $("#adCity").value;
+  const price = Number($("#priceField").value);
+  const description = $("#descField").value.trim();
+  const file = $("#imageField").files[0];
+  const urgent = $("#urgentField").checked;
+
+  if (!title || !category || !city || !description) {
+    notify("لطفاً تمام اطلاعات را وارد کن.");
+    return;
+  }
+
+  if (!Number.isFinite(price) || price < 0) {
+    notify("قیمت واردشده معتبر نیست.");
+    return;
+  }
+
+  let image = "";
+
+  if (file) {
+    if (!file.type.startsWith("image/")) {
+      notify("فایل انتخاب‌شده تصویر نیست.");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      notify("حجم تصویر باید حداکثر ۲ مگابایت باشد.");
+      return;
+    }
+
+    try {
+      image = await readImage(file);
+    } catch (error) {
+      notify("خواندن تصویر ناموفق بود.");
+      return;
+    }
+  }
+
+  const newListing = {
+    id: Date.now(),
+    title,
+    category,
+    city,
+    price,
+    description,
+    image,
+    date: Date.now(),
+    featured: false,
+    urgent,
+    owner: true
+  };
+
+  listings.unshift(newListing);
+  myAds.push(newListing.id);
+
+  if (!saveData()) {
+    listings.shift();
+    myAds.pop();
+    return;
+  }
+
+  closeModal("adModal");
+
+  activeCategory = "همه";
+  activeFilter = "همه";
+  showFavoritesOnly = false;
+
+  $("#searchInput").value = "";
+  $("#citySelect").value = "";
+  $("#sortSelect").value = "new";
+
+  updateChips();
+  renderCategories();
+  renderListings();
+
+  notify("آگهی با موفقیت ثبت شد.");
+
+  document.querySelector("#listings")
+    ?.scrollIntoView({ behavior: "smooth" });
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+function updateChips() {
+  $$(".chip").forEach(button => {
+    const filter = button.dataset.filter;
+
+    button.classList.toggle(
+      "selected",
+      filter === activeFilter
+    );
+  });
+}
 
 function setupFilters() {
-    const searchInput =
-        $("#searchInput") || $("#search");
+  $("#searchInput").addEventListener(
+    "input",
+    renderListings
+  );
 
-    if (searchInput) {
-        searchInput.addEventListener("input", renderListings);
-    }
+  $("#searchBtn").addEventListener("click", () => {
+    renderListings();
 
-    const cityFilter =
-        $("#cityFilter") || $("#city");
+    document.querySelector("#listings")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
 
-    if (cityFilter) {
-        cityFilter.addEventListener("change", renderListings);
-    }
+  $("#sortSelect").addEventListener(
+    "change",
+    renderListings
+  );
 
-    const sortFilter =
-        $("#sortFilter") || $("#sort");
+  $("#citySelect").addEventListener(
+    "change",
+    renderListings
+  );
 
-    if (sortFilter) {
-        sortFilter.addEventListener("change", renderListings);
-    }
+  $("#resetFilters").addEventListener("click", () => {
+    activeCategory = "همه";
+    activeFilter = "همه";
+    showFavoritesOnly = false;
 
-    $$("[data-category]").forEach(button => {
-        button.addEventListener("click", () => {
-            activeCategory = button.dataset.category;
+    $("#searchInput").value = "";
+    $("#citySelect").value = "";
+    $("#sortSelect").value = "new";
 
-            $$("[data-category]").forEach(item => {
-                item.classList.remove("active");
-            });
+    updateChips();
+    renderCategories();
+    renderListings();
+  });
 
-            button.classList.add("active");
-            renderListings();
-        });
+  $$(".chip").forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      showFavoritesOnly = activeFilter === "favorites";
+
+      updateChips();
+      renderListings();
     });
+  });
 }
 
-/* ---------- Counters ---------- */
+/* =========================================
+   EVENT LISTENERS
+========================================= */
 
-function updateCounters() {
-    const total = listings.length;
-    const favoriteCount = favorites.length;
+function setupEvents() {
 
-    const totalElement =
-        $("#totalListings") || $("#adsCount");
+  $("#openAd").addEventListener(
+    "click",
+    openAddListing
+  );
 
-    const favoriteElement =
-        $("#favoriteCount");
+  $("#ctaAd").addEventListener(
+    "click",
+    openAddListing
+  );
 
-    if (totalElement) {
-        totalElement.textContent =
-            total.toLocaleString("fa-IR");
+  $("#adForm").addEventListener(
+    "submit",
+    submitListing
+  );
+
+  $("#favoritesBtn").addEventListener(
+    "click",
+    toggleFavoritesPage
+  );
+
+  $("#profileBtn")?.addEventListener("click", () => {
+    updateCounters();
+    openModal("profileModal");
+  });
+
+  $("#profileMyAds")?.addEventListener("click", () => {
+    closeModal("profileModal");
+
+    activeCategory = "همه";
+    activeFilter = "all-my-ads";
+
+    const mine = new Set(myAds);
+
+    $("#searchInput").value = "";
+    $("#citySelect").value = "";
+
+    renderListings();
+
+    // فقط آگهی‌های ثبت‌شده در همین مرورگر
+    const myListings = listings.filter(
+      item => mine.has(item.id)
+    );
+
+    const container = $("#listingGrid");
+    const empty = $("#emptyState");
+
+    if (myListings.length === 0) {
+      container.innerHTML = "";
+      empty.classList.remove("hidden");
+      notify("هنوز آگهی‌ای ثبت نکرده‌ای.");
+    } else {
+      empty.classList.add("hidden");
+      renderCustomListings(myListings);
     }
 
-    if (favoriteElement) {
-        favoriteElement.textContent =
-            favoriteCount.toLocaleString("fa-IR");
+    document.querySelector("#listings")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  $("#imageField").addEventListener("change", event => {
+    const file = event.target.files[0];
+
+    if (!file) {
+      $("#uploadText").textContent = "انتخاب تصویر آگهی";
+      return;
     }
-}
 
-/* ---------- Event Delegation ---------- */
+    if (!file.type.startsWith("image/")) {
+      event.target.value = "";
+      notify("لطفاً یک تصویر انتخاب کن.");
+      return;
+    }
 
-document.addEventListener("click", event => {
-    const favoriteButton =
-        event.target.closest("[data-favorite]");
+    if (file.size > 2 * 1024 * 1024) {
+      event.target.value = "";
+      notify("حجم تصویر بیشتر از ۲ مگابایت است.");
+      return;
+    }
+
+    $("#uploadText").textContent = file.name;
+  });
+
+  $("#menuBtn").addEventListener("click", () => {
+    $("#navigation").classList.toggle("open");
+  });
+
+  $$("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+      $("#navigation").classList.remove("open");
+    });
+  });
+
+  document.addEventListener("click", event => {
+    const favoriteButton = event.target.closest("[data-favorite]");
 
     if (favoriteButton) {
-        toggleFavorite(favoriteButton.dataset.favorite);
-        return;
+      event.preventDefault();
+      event.stopPropagation();
+
+      toggleFavorite(favoriteButton.dataset.favorite);
+      return;
     }
 
-    const detailsButton =
-        event.target.closest("[data-details]");
+    const detailsButton = event.target.closest("[data-details]");
 
     if (detailsButton) {
-        showDetails(detailsButton.dataset.details);
-        return;
+      showDetails(detailsButton.dataset.details);
+      return;
     }
 
-    const addButton =
-        event.target.closest(
-            "#addListingBtn, #addAdBtn, [data-add-listing]"
-        );
+    const categoryButton = event.target.closest("[data-category]");
 
-    if (addButton) {
-        openAddListing();
-        return;
+    if (categoryButton) {
+      activeCategory = categoryButton.dataset.category;
+
+      renderCategories();
+      renderListings();
+
+      document.querySelector("#listings")
+        ?.scrollIntoView({ behavior: "smooth" });
+
+      return;
     }
 
-    const favoritesButton =
-        event.target.closest(
-            "#favoritesBtn, [data-show-favorites]"
-        );
+    const card = event.target.closest("[data-card]");
 
-    if (favoritesButton) {
-        showFavoritesOnly = !showFavoritesOnly;
-        favoritesButton.classList.toggle(
-            "active",
-            showFavoritesOnly
-        );
-        renderListings();
+    if (card && !event.target.closest("button")) {
+      showDetails(card.dataset.card);
+      return;
     }
-});
 
-/* ---------- Initialization ---------- */
+    const closeButton = event.target.closest("[data-close]");
+
+    if (closeButton) {
+      closeModal(closeButton.dataset.close);
+    }
+  });
+
+  $$(".modal").forEach(modal => {
+    modal.addEventListener("click", event => {
+      if (event.target === modal) {
+        closeModal(modal.id);
+      }
+    });
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeAllModals();
+      $("#navigation").classList.remove("open");
+    }
+  });
+}
+
+/* =========================================
+   CUSTOM LISTINGS
+========================================= */
+
+function renderCustomListings(items) {
+  const container = $("#listingGrid");
+
+  container.innerHTML = items.map(item => {
+    const isFavorite = favorites.includes(item.id);
+
+    return `
+      <article class="listing-card" data-card="${item.id}">
+        <div class="listing-image">
+          ${
+            item.image
+              ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}">`
+              : `<div class="image-placeholder">VEXORA</div>`
+          }
+
+          <button class="favorite-btn ${isFavorite ? "active" : ""}"
+            data-favorite="${item.id}">
+            ${isFavorite ? "♥" : "♡"}
+          </button>
+        </div>
+
+        <div class="listing-info">
+          <span class="listing-category">${escapeHTML(item.category)}</span>
+          <h3>${escapeHTML(item.title)}</h3>
+          <p class="listing-price">${money(item.price)}</p>
+
+          <div class="listing-meta">
+            <span>⌖ ${escapeHTML(item.city)}</span>
+            <span>${new Date(item.date).toLocaleDateString("fa-IR")}</span>
+          </div>
+
+          <button class="details-btn" data-details="${item.id}">
+            مشاهده جزئیات
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* =========================================
+   INITIALIZATION
+========================================= */
 
 function initVexora() {
-    setupFilters();
-    renderListings();
-    updateCounters();
+  renderCategories();
+  setupFilters();
+  setupEvents();
+  renderListings();
+  updateCounters();
 
-    console.log("VEXORA Marketplace initialized.");
+  console.log("VEXORA Marketplace is ready.");
 }
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initVexora);
+  document.addEventListener("DOMContentLoaded", initVexora);
 } else {
-    initVexora();
+  initVexora();
 }
