@@ -1,727 +1,839 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171717">
-  <title>VEXORA | بازار هوشمند خرید و فروش</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>VEXORA | بازار هوشمند خرید و فروش</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#f5f5f5;color:#171717;padding-bottom:85px
+}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.container{width:min(100% - 28px,720px);margin:auto}
 
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f5f5f5;
-      color: #171717;
-      padding-bottom: 85px;
-    }
+/* HEADER */
+header{height:75px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+width:45px;height:45px;background:#171717;color:#ff7929;
+display:grid;place-items:center;border-radius:13px;
+font-size:30px;font-weight:bold
+}
+.brand h1{font-size:22px;letter-spacing:1px}
+.brand p{color:#777;font-size:10px;margin-top:4px}
+.header-icons{display:flex;align-items:center;gap:18px}
+.icon-button{
+width:40px;height:40px;border:none;background:transparent;
+display:grid;place-items:center;color:#171717;border-radius:50%
+}
+.icon-button svg{
+width:26px;height:26px;fill:none;stroke:currentColor;
+stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
 
-    button, input {
-      font-family: inherit;
-    }
+/* HERO */
+.hero{
+background:#171717;color:white;border-radius:23px;
+padding:24px 19px;margin:10px 0 27px
+}
+.market-label{
+display:inline-block;color:#ff7929;background:#30251e;
+padding:7px 12px;border-radius:8px;font-size:11px;margin-bottom:17px
+}
+.hero h2{font-size:25px;line-height:1.8;margin-bottom:8px}
+.hero-description{color:#ccc;font-size:12px;line-height:2;margin-bottom:20px}
+.search-box{
+background:white;color:#777;border-radius:12px;padding:0 14px;
+height:52px;display:flex;align-items:center;gap:10px
+}
+.search-box input{
+width:100%;border:none;outline:none;font-size:13px;
+background:transparent;color:#171717
+}
+.city-button{
+width:100%;margin-top:12px;height:48px;border:1px solid #444;
+border-radius:12px;background:#292929;color:white;
+text-align:right;padding:0 14px;font-size:12px
+}
+.main-button{
+background:#ff7929;color:white;border:none;border-radius:12px;
+width:100%;height:51px;margin-top:13px;font-size:15px;font-weight:bold
+}
 
-    button {
-      cursor: pointer;
-    }
+/* CATEGORIES */
+.section-title{font-size:17px;margin-bottom:17px}
+.categories{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:10px;margin-bottom:30px
+}
+.category{
+background:white;border:2px solid transparent;border-radius:15px;
+min-height:103px;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:11px;
+color:#333;font-size:11px
+}
+.category.active{border-color:#ff7929;background:#fff7f1}
+.category-icon{font-size:27px}
 
-    .container {
-      width: min(100% - 28px, 720px);
-      margin: auto;
-    }
+/* ADS */
+.latest-header{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:15px
+}
+.latest-header h3{font-size:17px}
+.filter-button{
+border:none;background:white;border-radius:10px;padding:9px;font-size:17px
+}
+.ads-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:25px}
+.ad-card{
+background:white;border-radius:16px;padding:16px;
+border:1px solid #eee
+}
+.ad-card h3{font-size:15px;margin-bottom:10px;line-height:1.8}
+.ad-price{font-size:16px;font-weight:bold;color:#ff7929;margin-bottom:9px}
+.ad-info{font-size:11px;color:#888;line-height:2}
+.ad-description{font-size:12px;line-height:2;color:#555;margin-top:10px;white-space:pre-wrap}
+.empty-state{
+background:white;border-radius:17px;padding:28px 15px;
+text-align:center;margin-bottom:25px
+}
+.empty-icon{font-size:42px;margin-bottom:12px}
+.empty-state h3{font-size:14px;margin-bottom:10px}
+.empty-state p{color:#888;font-size:12px;margin-bottom:17px}
+.first-ad{
+background:#ff7929;border:none;border-radius:10px;
+color:white;padding:12px 23px;font-weight:bold;font-size:12px
+}
 
-    /* HEADER */
+/* BOTTOM NAV */
+.bottom-nav{
+position:fixed;bottom:0;right:0;left:0;background:white;
+border-top:1px solid #eee;height:70px;display:flex;
+justify-content:space-around;align-items:center;z-index:10
+}
+.nav-item{
+background:transparent;border:none;color:#777;
+display:flex;flex-direction:column;align-items:center;
+gap:5px;font-size:10px
+}
+.nav-item span{font-size:21px}
+.nav-item.active{color:#ff7929;font-weight:bold}
 
-    header {
-      height: 75px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+/* MODALS */
+.modal{
+position:fixed;inset:0;background:rgba(0,0,0,.55);
+z-index:50;display:none;align-items:center;justify-content:center;
+padding:16px
+}
+.modal.show{display:flex}
+.modal-box{
+background:white;width:100%;max-width:440px;
+max-height:90vh;overflow-y:auto;border-radius:19px;padding:22px
+}
+.modal-header{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:20px
+}
+.modal-header h2{font-size:18px}
+.close-button{
+border:none;background:#f2f2f2;border-radius:50%;
+width:34px;height:34px;font-size:20px
+}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;margin-bottom:8px}
+.field input,.field textarea,.field select{
+width:100%;border:1px solid #ddd;border-radius:11px;
+padding:13px;font-size:13px;outline:none;background:white;color:#171717
+}
+.field textarea{height:105px;resize:vertical;line-height:1.8}
+.field input:focus,.field textarea:focus,.field select:focus{
+border-color:#ff7929
+}
+.form-button{
+width:100%;height:48px;background:#ff7929;color:white;
+border:none;border-radius:11px;font-size:14px;font-weight:bold
+}
+.switch-text{
+font-size:12px;text-align:center;color:#777;margin-top:16px;line-height:2
+}
+.switch-text button{
+border:none;background:none;color:#ff7929;font-weight:bold
+}
+.profile-info{
+background:#f6f6f6;border-radius:12px;padding:15px;
+font-size:13px;line-height:2;margin-bottom:15px;overflow-wrap:anywhere
+}
+.secondary-button{
+width:100%;height:45px;background:#eee;border:none;
+border-radius:11px;margin-top:10px;font-size:13px
+}
+.danger-button{
+width:100%;height:45px;background:#fff0ec;color:#d44;
+border:none;border-radius:11px;margin-top:10px;font-size:13px
+}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+/* TOAST */
+.toast{
+position:fixed;bottom:85px;right:50%;transform:translateX(50%);
+background:#222;color:white;padding:12px 18px;border-radius:10px;
+font-size:12px;display:none;z-index:100;max-width:90%;
+text-align:center
+}
+.loading{text-align:center;padding:25px;color:#888;font-size:13px}
 
-    .logo {
-      width: 45px;
-      height: 45px;
-      background: #171717;
-      color: #ff7929;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      font-size: 30px;
-      font-weight: bold;
-    }
-
-    .brand h1 {
-      font-size: 22px;
-      letter-spacing: 1px;
-    }
-
-    .brand p {
-      color: #777;
-      font-size: 10px;
-      margin-top: 4px;
-    }
-
-    /* HEADER ICONS */
-
-    .header-icons {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .icon-button {
-      width: 40px;
-      height: 40px;
-      border: none;
-      background: transparent;
-      display: grid;
-      place-items: center;
-      color: #171717;
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-
-    .icon-button:active {
-      background: #e5e5e5;
-      transform: scale(0.94);
-    }
-
-    .icon-button svg {
-      width: 26px;
-      height: 26px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* HERO */
-
-    .hero {
-      background: #171717;
-      color: white;
-      border-radius: 23px;
-      padding: 24px 19px;
-      margin: 10px 0 27px;
-    }
-
-    .market-label {
-      display: inline-block;
-      color: #ff7929;
-      background: #30251e;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 11px;
-      margin-bottom: 17px;
-    }
-
-    .hero h2 {
-      font-size: 25px;
-      line-height: 1.8;
-      margin-bottom: 8px;
-    }
-
-    .hero-description {
-      color: #ccc;
-      font-size: 12px;
-      line-height: 2;
-      margin-bottom: 20px;
-    }
-
-    /* SEARCH */
-
-    .search-box {
-      background: white;
-      color: #777;
-      border-radius: 12px;
-      padding: 0 14px;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .search-box input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 13px;
-      background: transparent;
-      color: #171717;
-    }
-
-    /* CITY */
-
-    .city-button {
-      width: 100%;
-      margin-top: 12px;
-      height: 48px;
-      border: 1px solid #444;
-      border-radius: 12px;
-      background: #292929;
-      color: white;
-      text-align: right;
-      padding: 0 14px;
-      font-size: 12px;
-    }
-
-    /* POST BUTTON */
-
-    .main-button {
-      background: #ff7929;
-      color: white;
-      border: none;
-      border-radius: 12px;
-      width: 100%;
-      height: 51px;
-      margin-top: 13px;
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    /* CATEGORIES */
-
-    .section-title {
-      font-size: 17px;
-      margin-bottom: 17px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 30px;
-    }
-
-    .category {
-      background: white;
-      border: 2px solid transparent;
-      border-radius: 15px;
-      min-height: 103px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 11px;
-      color: #333;
-      font-size: 11px;
-      transition: .2s;
-    }
-
-    .category:active,
-    .category.active {
-      border-color: #ff7929;
-      background: #fff7f1;
-    }
-
-    .category-icon {
-      font-size: 27px;
-    }
-
-    /* LATEST ADS */
-
-    .latest-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-
-    .latest-header h3 {
-      font-size: 17px;
-    }
-
-    .filter-button {
-      border: none;
-      background: white;
-      border-radius: 10px;
-      padding: 9px;
-      font-size: 17px;
-    }
-
-    /* EMPTY STATE */
-
-    .empty-state {
-      background: white;
-      border-radius: 17px;
-      padding: 28px 15px;
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .empty-icon {
-      font-size: 42px;
-      margin-bottom: 12px;
-    }
-
-    .empty-state h3 {
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
-    .empty-state p {
-      color: #888;
-      font-size: 12px;
-      margin-bottom: 17px;
-    }
-
-    .first-ad {
-      background: #ff7929;
-      border: none;
-      border-radius: 10px;
-      color: white;
-      padding: 12px 23px;
-      font-weight: bold;
-      font-size: 12px;
-    }
-
-    /* BOTTOM NAV */
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      right: 0;
-      left: 0;
-      background: white;
-      border-top: 1px solid #eee;
-      height: 70px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 10;
-    }
-
-    .nav-item {
-      background: transparent;
-      border: none;
-      color: #777;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-    }
-
-    .nav-item span {
-      font-size: 21px;
-    }
-
-    .nav-item.active {
-      color: #ff7929;
-      font-weight: bold;
-    }
-
-    /* TOAST */
-
-    .toast {
-      position: fixed;
-      bottom: 85px;
-      right: 50%;
-      transform: translateX(50%);
-      background: #222;
-      color: white;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 12px;
-      display: none;
-      z-index: 20;
-      white-space: nowrap;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 370px) {
-      .hero h2 {
-        font-size: 21px;
-      }
-
-      .categories {
-        gap: 7px;
-      }
-
-      .category {
-        min-height: 92px;
-        font-size: 10px;
-      }
-
-      .brand h1 {
-        font-size: 19px;
-      }
-    }
-  </style>
+@media(max-width:370px){
+.hero h2{font-size:21px}
+.categories{gap:7px}
+.category{min-height:92px;font-size:10px}
+.brand h1{font-size:19px}
+}
+</style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
-
-  <header class="container">
-
-    <div class="brand">
-      <div class="logo">V</div>
-
-      <div>
-        <h1>VEXORA</h1>
-        <p>بازار هوشمند خرید و فروش</p>
-      </div>
-    </div>
-
-    <div class="header-icons">
-
-      <!-- NOTIFICATIONS -->
-
-      <button class="icon-button"
-        onclick="openNotifications()"
-        aria-label="اعلان‌ها">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-          <path d="M10 21h4"/>
-        </svg>
-
-      </button>
-
-      <!-- PROFILE -->
-
-      <button class="icon-button"
-        onclick="openProfile()"
-        aria-label="پروفایل">
-
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
-        </svg>
-
-      </button>
-
-    </div>
-
-  </header>
-
-
-  <!-- MAIN -->
-
-  <main class="container">
-
-    <!-- HERO -->
-
-    <section class="hero">
-
-      <span class="market-label">
-        VEXORA MARKET
-      </span>
-
-      <h2>
-        هر چیزی، برای خرید و فروش!
-      </h2>
-
-      <p class="hero-description">
-        آگهی مورد نظرت رو پیدا کن یا کالای خودت رو برای فروش قرار بده.
-      </p>
-
-      <!-- SEARCH -->
-
-      <div class="search-box">
-
-        <span>⌕</span>
-
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="دنبال چی می‌گردی؟"
-          oninput="searchItems()"
-        >
-
-      </div>
-
-      <!-- CITY -->
-
-      <button class="city-button" onclick="chooseCity()">
-        📍 <span id="cityName">انتخاب شهر یا محدوده</span>
-      </button>
-
-      <!-- POST AD -->
-
-      <button class="main-button" onclick="goToPost()">
-        ＋ ثبت آگهی
-      </button>
-
-    </section>
-
-
-    <!-- CATEGORIES -->
-
-    <section>
-
-      <h3 class="section-title">
-        دسته‌بندی‌ها
-      </h3>
-
-      <div class="categories">
-
-        <button class="category"
-          onclick="selectCategory(this,'موبایل')">
-          <span class="category-icon">📱</span>
-          موبایل
-        </button>
-
-        <button class="category"
-          onclick="selectCategory(this,'کامپیوتر')">
-          <span class="category-icon">💻</span>
-          کامپیوتر
-        </button>
-
-        <button class="category"
-          onclick="selectCategory(this,'خودرو')">
-          <span class="category-icon">🚗</span>
-          خودرو
-        </button>
-
-        <button class="category"
-          onclick="selectCategory(this,'املاک')">
-          <span class="category-icon">🏠</span>
-          املاک
-        </button>
-
-        <button class="category"
-          onclick="selectCategory(this,'خانه')">
-          <span class="category-icon">🛋️</span>
-          خانه
-        </button>
-
-        <button class="category"
-          onclick="selectCategory(this,'پوشاک')">
-          <span class="category-icon">👕</span>
-          پوشاک
-        </button>
-
-        <button class="category"
-          onclick="selectCategory(this,'لوازم شخصی')">
-          <span class="category-icon">⌚</span>
-          لوازم شخصی
-        </button>
-
-        <button class="category"
-          onclick="openOther()">
-          <span class="category-icon">☷</span>
-          سایر
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- LATEST ADS -->
-
-    <section>
-
-      <div class="latest-header">
-
-        <h3>جدیدترین آگهی‌ها</h3>
-
-        <button class="filter-button"
-          onclick="notify('فیلتر آگهی‌ها')">
-          ☷
-        </button>
-
-      </div>
-
-      <div class="empty-state" id="emptyState">
-
-        <div class="empty-icon">📦</div>
-
-        <h3 id="emptyTitle">
-          هنوز آگهی ثبت نشده
-        </h3>
-
-        <p>
-          اولین آگهی VEXORA رو ثبت کن!
-        </p>
-
-        <button class="first-ad" onclick="goToPost()">
-          ثبت اولین آگهی
-        </button>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- BOTTOM NAVIGATION -->
-
-  <nav class="bottom-nav">
-
-    <button class="nav-item active"
-      onclick="navAction('آگهی‌ها',this)">
-      <span>▦</span>
-      آگهی‌ها
-    </button>
-
-    <button class="nav-item"
-      onclick="navAction('دسته‌ها',this)">
-      <span>▤</span>
-      دسته‌ها
-    </button>
-
-    <button class="nav-item"
-      onclick="goToPost()">
-      <span>⊕</span>
-      ثبت آگهی
-    </button>
-
-    <button class="nav-item"
-      onclick="openProfile()">
-      <span>♙</span>
-      پروفایل
-    </button>
-
-  </nav>
-
-
-  <!-- TOAST -->
-
-  <div class="toast" id="toast"></div>
-
-
-  <!-- JAVASCRIPT -->
-
-  <script>
-
-    // MESSAGE
-
-    function notify(message) {
-
-      const toast = document.getElementById("toast");
-
-      toast.textContent = message;
-      toast.style.display = "block";
-
-      setTimeout(() => {
-        toast.style.display = "none";
-      }, 2200);
-
-    }
-
-
-    // NOTIFICATIONS
-
-    function openNotifications() {
-
-      notify("هنوز اعلانی نداری.");
-
-    }
-
-
-    // PROFILE
-
-    function openProfile() {
-
-      notify("صفحه پروفایل به‌زودی فعال می‌شود.");
-
-    }
-
-
-    // CITY
-
-    function chooseCity() {
-
-      const city = prompt("نام شهر خود را وارد کن:");
-
-      if (city && city.trim()) {
-
-        document.getElementById("cityName").textContent =
-          city.trim();
-
-      }
-
-    }
-
-
-    // POST AD
-
-    function goToPost() {
-
-      notify("صفحه ثبت آگهی به‌زودی متصل می‌شود.");
-
-    }
-
-
-    // CATEGORY
-
-    function selectCategory(element, category) {
-
-      document.querySelectorAll(".category").forEach(item => {
-        item.classList.remove("active");
-      });
-
-      element.classList.add("active");
-
-      notify("دسته انتخاب‌شده: " + category);
-
-    }
-
-
-    // OTHER
-
-    function openOther() {
-
-      notify("دسته سایر انتخاب شد.");
-
-    }
-
-
-    // SEARCH
-
-    function searchItems() {
-
-      const value =
-        document.getElementById("searchInput").value.trim();
-
-      const title =
-        document.getElementById("emptyTitle");
-
-      if (value) {
-
-        title.textContent = "نتیجه‌ای برای نمایش وجود ندارد";
-
-      } else {
-
-        title.textContent = "هنوز آگهی ثبت نشده";
-
-      }
-
-    }
-
-
-    // NAVIGATION
-
-    function navAction(name, element) {
-
-      document.querySelectorAll(".nav-item").forEach(item => {
-        item.classList.remove("active");
-      });
-
-      element.classList.add("active");
-
-      notify(name);
-
-    }
-
-  </script>
-
+<header class="container">
+<div class="brand">
+<div class="logo">V</div>
+<div>
+<h1>VEXORA</h1>
+<p>بازار هوشمند خرید و فروش</p>
+</div>
+</div>
+
+<div class="header-icons">
+<button class="icon-button" onclick="openNotifications()" aria-label="اعلان‌ها">
+<svg viewBox="0 0 24 24">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+<path d="M10 21h4"/>
+</svg>
+</button>
+<button class="icon-button" onclick="openProfile()" aria-label="پروفایل">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="4"/>
+<path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+</svg>
+</button>
+</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<span class="market-label">VEXORA MARKET</span>
+<h2>هر چیزی، برای خرید و فروش!</h2>
+<p class="hero-description">
+آگهی مورد نظرت رو پیدا کن یا کالای خودت رو برای فروش قرار بده.
+</p>
+
+<div class="search-box">
+<span>⌕</span>
+<input id="searchInput" type="search"
+placeholder="دنبال چی می‌گردی؟" oninput="renderAds()">
+</div>
+
+<button class="city-button" onclick="chooseCity()">
+📍 <span id="cityName">انتخاب شهر یا محدوده</span>
+</button>
+
+<button class="main-button" onclick="goToPost()">＋ ثبت آگهی</button>
+</section>
+
+<section>
+<h3 class="section-title">دسته‌بندی‌ها</h3>
+<div class="categories">
+<button class="category" onclick="selectCategory(this,'موبایل')">
+<span class="category-icon">📱</span>موبایل
+</button>
+<button class="category" onclick="selectCategory(this,'کامپیوتر')">
+<span class="category-icon">💻</span>کامپیوتر
+</button>
+<button class="category" onclick="selectCategory(this,'خودرو')">
+<span class="category-icon">🚗</span>خودرو
+</button>
+<button class="category" onclick="selectCategory(this,'املاک')">
+<span class="category-icon">🏠</span>املاک
+</button>
+<button class="category" onclick="selectCategory(this,'خانه')">
+<span class="category-icon">🛋️</span>خانه
+</button>
+<button class="category" onclick="selectCategory(this,'پوشاک')">
+<span class="category-icon">👕</span>پوشاک
+</button>
+<button class="category" onclick="selectCategory(this,'لوازم شخصی')">
+<span class="category-icon">⌚</span>لوازم شخصی
+</button>
+<button class="category" onclick="selectCategory(this,'سایر')">
+<span class="category-icon">☷</span>سایر
+</button>
+</div>
+</section>
+
+<section>
+<div class="latest-header">
+<h3>جدیدترین آگهی‌ها</h3>
+<button class="filter-button" onclick="clearFilters()">✕</button>
+</div>
+
+<div id="adsContainer" class="ads-grid">
+<div class="loading">در حال دریافت آگهی‌ها...</div>
+</div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+<button class="nav-item active" onclick="navAction('آگهی‌ها',this)">
+<span>▦</span>آگهی‌ها
+</button>
+<button class="nav-item" onclick="scrollToCategories(this)">
+<span>▤</span>دسته‌ها
+</button>
+<button class="nav-item" onclick="goToPost()">
+<span>⊕</span>ثبت آگهی
+</button>
+<button class="nav-item" onclick="openProfile()">
+<span>♙</span>پروفایل
+</button>
+</nav>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="authModal">
+<div class="modal-box">
+<div class="modal-header">
+<h2 id="authTitle">ورود به VEXORA</h2>
+<button class="close-button" onclick="closeModal('authModal')">×</button>
+</div>
+
+<form id="authForm">
+<div class="field">
+<label>ایمیل</label>
+<input id="authEmail" type="email" required placeholder="example@email.com">
+</div>
+<div class="field">
+<label>رمز عبور</label>
+<input id="authPassword" type="password" required minlength="8" placeholder="حداقل ۸ کاراکتر">
+</div>
+<button class="form-button" id="authSubmit" type="submit">ورود</button>
+</form>
+
+<p class="switch-text" id="authSwitch">
+حساب کاربری نداری؟
+<button type="button" onclick="switchAuth()">ثبت‌نام کن</button>
+</p>
+</div>
+</div>
+
+<!-- POST MODAL -->
+<div class="modal" id="postModal">
+<div class="modal-box">
+<div class="modal-header">
+<h2>ثبت آگهی جدید</h2>
+<button class="close-button" onclick="closeModal('postModal')">×</button>
+</div>
+
+<form id="postForm">
+<div class="field">
+<label>عنوان آگهی</label>
+<input id="adTitle" required maxlength="100" placeholder="مثلاً فروش گوشی موبایل">
+</div>
+
+<div class="field">
+<label>دسته‌بندی</label>
+<select id="adCategory" required>
+<option value="">انتخاب دسته</option>
+<option>موبایل</option>
+<option>کامپیوتر</option>
+<option>خودرو</option>
+<option>املاک</option>
+<option>خانه</option>
+<option>پوشاک</option>
+<option>لوازم شخصی</option>
+<option>سایر</option>
+</select>
+</div>
+
+<div class="field">
+<label>شهر</label>
+<input id="adCity" required maxlength="60" placeholder="مثلاً تهران">
+</div>
+
+<div class="field">
+<label>قیمت به تومان</label>
+<input id="adPrice" type="number" min="0" step="1" required placeholder="مثلاً 15000000">
+</div>
+
+<div class="field">
+<label>توضیحات آگهی</label>
+<textarea id="adDescription" required maxlength="3000" placeholder="توضیحات کامل محصول یا خدمات..."></textarea>
+</div>
+
+<button class="form-button" id="postSubmit" type="submit">ثبت آگهی</button>
+</form>
+<p class="switch-text">
+با ثبت آگهی، اطلاعات آن برای کاربران VEXORA قابل مشاهده می‌شود.
+</p>
+</div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+<div class="modal-box">
+<div class="modal-header">
+<h2>پروفایل من</h2>
+<button class="close-button" onclick="closeModal('profileModal')">×</button>
+</div>
+<div id="profileContent"></div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* SUPABASE CONNECTION */
+
+const SUPABASE_URL = "https://tusjptcgipclhjdqdkvd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ItAM2AGhquWD165z_IRGRA_LukXrGmU";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let currentUser = null;
+let allAds = [];
+let selectedCategory = "";
+let selectedCity = "";
+
+/* HELPERS */
+
+function notify(message){
+const toast = document.getElementById("toast");
+toast.textContent = message;
+toast.style.display = "block";
+clearTimeout(window.toastTimer);
+window.toastTimer = setTimeout(()=>{
+toast.style.display = "none";
+},2600);
+}
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[char]));
+}
+
+function formatPrice(price){
+return Number(price).toLocaleString("fa-IR") + " تومان";
+}
+
+function openModal(id){
+document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+document.getElementById(id).classList.remove("show");
+}
+
+/* AUTH */
+
+function showAuth(){
+document.getElementById("authForm").reset();
+openModal("authModal");
+}
+
+let authMode = "login";
+
+function switchAuth(){
+authMode = authMode === "login" ? "signup" : "login";
+
+document.getElementById("authTitle").textContent =
+authMode === "login" ? "ورود به VEXORA" : "ساخت حساب کاربری";
+
+document.getElementById("authSubmit").textContent =
+authMode === "login" ? "ورود" : "ثبت‌نام";
+
+document.getElementById("authSwitch").innerHTML =
+authMode === "login"
+? 'حساب کاربری نداری؟ <button type="button" onclick="switchAuth()">ثبت‌نام کن</button>'
+: 'قبلاً حساب ساختی؟ <button type="button" onclick="switchAuth()">وارد شو</button>';
+}
+
+document.getElementById("authForm").addEventListener("submit",async function(e){
+e.preventDefault();
+
+const email = document.getElementById("authEmail").value.trim();
+const password = document.getElementById("authPassword").value;
+const button = document.getElementById("authSubmit");
+
+button.disabled = true;
+button.textContent = "لطفاً صبر کن...";
+
+try{
+let result;
+
+if(authMode === "signup"){
+result = await db.auth.signUp({email,password});
+
+if(result.error) throw result.error;
+
+if(result.data.session){
+currentUser = result.data.user;
+closeModal("authModal");
+notify("ثبت‌نام با موفقیت انجام شد.");
+}else{
+notify("ثبت‌نام انجام شد. ایمیلت را برای تأیید بررسی کن.");
+closeModal("authModal");
+}
+}else{
+result = await db.auth.signInWithPassword({email,password});
+
+if(result.error) throw result.error;
+
+currentUser = result.data.user;
+closeModal("authModal");
+notify("با موفقیت وارد شدی.");
+}
+
+await refreshUser();
+}catch(error){
+notify("خطا: " + error.message);
+}finally{
+button.disabled = false;
+button.textContent = authMode === "login" ? "ورود" : "ثبت‌نام";
+}
+});
+
+/* USER SESSION */
+
+async function refreshUser(){
+const {data,error} = await db.auth.getUser();
+
+if(error){
+currentUser = null;
+}else{
+currentUser = data.user;
+}
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+currentUser = session?.user || null;
+});
+
+/* PROFILE */
+
+async function openProfile(){
+await refreshUser();
+
+const content = document.getElementById("profileContent");
+
+if(!currentUser){
+closeModal("profileModal");
+authMode = "login";
+switchAuth();
+showAuth();
+return;
+}
+
+content.innerHTML = `
+<div class="profile-info">
+<strong>وضعیت حساب:</strong> وارد شده<br>
+<strong>ایمیل:</strong><br>
+${escapeHTML(currentUser.email)}
+</div>
+<button class="form-button" onclick="myAds()">آگهی‌های من</button>
+<button class="secondary-button" onclick="closeModal('profileModal')">بستن</button>
+<button class="danger-button" onclick="logout()">خروج از حساب</button>
+`;
+
+openModal("profileModal");
+}
+
+async function logout(){
+const {error} = await db.auth.signOut();
+
+if(error){
+notify("خطا در خروج: " + error.message);
+return;
+}
+
+currentUser = null;
+closeModal("profileModal");
+notify("از حساب خارج شدی.");
+await loadAds();
+}
+
+async function myAds(){
+if(!currentUser) return;
+
+const {data,error} = await db
+.from("listings")
+.select("*")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false});
+
+if(error){
+notify("خطا در دریافت آگهی‌ها");
+return;
+}
+
+closeModal("profileModal");
+renderList(data || [],"آگهی‌های من");
+}
+
+/* POST AD */
+
+async function goToPost(){
+await refreshUser();
+
+if(!currentUser){
+notify("برای ثبت آگهی ابتدا وارد حساب شو.");
+authMode = "login";
+showAuth();
+return;
+}
+
+document.getElementById("adCity").value =
+selectedCity || "";
+
+openModal("postModal");
+}
+
+document.getElementById("postForm").addEventListener("submit",async function(e){
+e.preventDefault();
+
+await refreshUser();
+
+if(!currentUser){
+notify("ابتدا وارد حساب کاربری شو.");
+return;
+}
+
+const title = document.getElementById("adTitle").value.trim();
+const category = document.getElementById("adCategory").value;
+const city = document.getElementById("adCity").value.trim();
+const price = Number(document.getElementById("adPrice").value);
+const description = document.getElementById("adDescription").value.trim();
+
+if(!title || !category || !city || !description ||
+!Number.isSafeInteger(price) || price < 0){
+notify("اطلاعات آگهی را درست وارد کن.");
+return;
+}
+
+const button = document.getElementById("postSubmit");
+button.disabled = true;
+button.textContent = "در حال ثبت...";
+
+try{
+const {error} = await db.from("listings").insert({
+user_id:currentUser.id,
+title,
+category,
+city,
+price,
+description
+});
+
+if(error) throw error;
+
+closeModal("postModal");
+document.getElementById("postForm").reset();
+selectedCategory = "";
+document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
+
+notify("آگهی با موفقیت ثبت شد.");
+await loadAds();
+
+}catch(error){
+notify("خطا در ثبت آگهی: " + error.message);
+}finally{
+button.disabled = false;
+button.textContent = "ثبت آگهی";
+}
+});
+
+/* LOAD ADS */
+
+async function loadAds(){
+const container = document.getElementById("adsContainer");
+container.innerHTML = '<div class="loading">در حال دریافت آگهی‌ها...</div>';
+
+const {data,error} = await db
+.from("listings")
+.select("id,title,category,city,price,description,created_at,user_id")
+.order("created_at",{ascending:false})
+.limit(100);
+
+if(error){
+container.innerHTML = `
+<div class="empty-state">
+<div class="empty-icon">⚠️</div>
+<h3>دریافت آگهی‌ها ناموفق بود</h3>
+<p>${escapeHTML(error.message)}</p>
+</div>`;
+return;
+}
+
+allAds = data || [];
+renderAds();
+}
+
+/* RENDER ADS */
+
+function renderList(ads,title){
+const container = document.getElementById("adsContainer");
+
+if(!ads.length){
+container.innerHTML = `
+<div class="empty-state">
+<div class="empty-icon">📦</div>
+<h3>${escapeHTML(title)}</h3>
+<p>هنوز آگهی‌ای ثبت نکردی.</p>
+</div>`;
+return;
+}
+
+container.innerHTML = ads.map(ad=>`
+<article class="ad-card">
+<h3>${escapeHTML(ad.title)}</h3>
+<div class="ad-price">${formatPrice(ad.price)}</div>
+<div class="ad-info">
+📂 ${escapeHTML(ad.category)}
+<br>
+📍 ${escapeHTML(ad.city)}
+<br>
+📅 ${new Date(ad.created_at).toLocaleDateString("fa-IR")}
+</div>
+<p class="ad-description">${escapeHTML(ad.description)}</p>
+</article>
+`).join("");
+}
+
+function renderAds(){
+const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+let filtered = allAds.filter(ad=>{
+const matchesQuery =
+(ad.title || "").toLowerCase().includes(query) ||
+(ad.description || "").toLowerCase().includes(query) ||
+(ad.city || "").toLowerCase().includes(query);
+
+const matchesCategory =
+!selectedCategory || ad.category === selectedCategory;
+
+const matchesCity =
+!selectedCity || ad.city === selectedCity;
+
+return matchesQuery && matchesCategory && matchesCity;
+});
+
+const container = document.getElementById("adsContainer");
+
+if(!filtered.length){
+container.innerHTML = `
+<div class="empty-state">
+<div class="empty-icon">📦</div>
+<h3>آگهی‌ای پیدا نشد</h3>
+<p>عبارت جست‌وجو یا فیلترها را تغییر بده.</p>
+</div>`;
+return;
+}
+
+renderList(filtered,"آگهی‌ها");
+}
+
+/* CATEGORY */
+
+function selectCategory(element,category){
+document.querySelectorAll(".category").forEach(item=>{
+item.classList.remove("active");
+});
+
+if(selectedCategory === category){
+selectedCategory = "";
+}else{
+selectedCategory = category;
+element.classList.add("active");
+}
+
+renderAds();
+}
+
+/* CITY */
+
+function chooseCity(){
+const city = prompt("نام شهر خود را وارد کن:");
+
+if(city && city.trim()){
+selectedCity = city.trim();
+document.getElementById("cityName").textContent = selectedCity;
+renderAds();
+}
+}
+
+/* FILTERS */
+
+function clearFilters(){
+selectedCategory = "";
+selectedCity = "";
+
+document.getElementById("searchInput").value = "";
+document.getElementById("cityName").textContent = "انتخاب شهر یا محدوده";
+
+document.querySelectorAll(".category").forEach(el=>{
+el.classList.remove("active");
+});
+
+renderAds();
+}
+
+/* NAVIGATION */
+
+function navAction(name,element){
+document.querySelectorAll(".nav-item").forEach(item=>{
+item.classList.remove("active");
+});
+element.classList.add("active");
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function scrollToCategories(element){
+document.querySelectorAll(".nav-item").forEach(item=>{
+item.classList.remove("active");
+});
+element.classList.add("active");
+
+document.querySelector(".categories").scrollIntoView({behavior:"smooth"});
+}
+
+/* NOTIFICATIONS */
+
+function openNotifications(){
+notify("فعلاً اعلان جدیدی نداری.");
+}
+
+/* START */
+
+async function startApp(){
+await refreshUser();
+await loadAds();
+}
+
+startApp();
+
+</script>
 </body>
 </html>
