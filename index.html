@@ -1,15 +1,365 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171717">
-
   <title>VEXORA | بازار هوشمند خرید و فروش</title>
 
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f5f5;
+      color: #171717;
+      padding-bottom: 85px;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(100% - 28px, 720px);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      background: #171717;
+      color: #ff7929;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      color: #777;
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    /* HEADER ICONS */
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      color: #171717;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .icon-button:active {
+      background: #e5e5e5;
+      transform: scale(0.94);
+    }
+
+    .icon-button svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: #171717;
+      color: white;
+      border-radius: 23px;
+      padding: 24px 19px;
+      margin: 10px 0 27px;
+    }
+
+    .market-label {
+      display: inline-block;
+      color: #ff7929;
+      background: #30251e;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      margin-bottom: 17px;
+    }
+
+    .hero h2 {
+      font-size: 25px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .hero-description {
+      color: #ccc;
+      font-size: 12px;
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    /* SEARCH */
+
+    .search-box {
+      background: white;
+      color: #777;
+      border-radius: 12px;
+      padding: 0 14px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      background: transparent;
+      color: #171717;
+    }
+
+    /* CITY */
+
+    .city-button {
+      width: 100%;
+      margin-top: 12px;
+      height: 48px;
+      border: 1px solid #444;
+      border-radius: 12px;
+      background: #292929;
+      color: white;
+      text-align: right;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+
+    /* POST BUTTON */
+
+    .main-button {
+      background: #ff7929;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      width: 100%;
+      height: 51px;
+      margin-top: 13px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* CATEGORIES */
+
+    .section-title {
+      font-size: 17px;
+      margin-bottom: 17px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .category {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 15px;
+      min-height: 103px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      color: #333;
+      font-size: 11px;
+      transition: .2s;
+    }
+
+    .category:active,
+    .category.active {
+      border-color: #ff7929;
+      background: #fff7f1;
+    }
+
+    .category-icon {
+      font-size: 27px;
+    }
+
+    /* LATEST ADS */
+
+    .latest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .latest-header h3 {
+      font-size: 17px;
+    }
+
+    .filter-button {
+      border: none;
+      background: white;
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 17px;
+    }
+
+    /* EMPTY STATE */
+
+    .empty-state {
+      background: white;
+      border-radius: 17px;
+      padding: 28px 15px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .empty-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 17px;
+    }
+
+    .first-ad {
+      background: #ff7929;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      padding: 12px 23px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    /* BOTTOM NAV */
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: white;
+      border-top: 1px solid #eee;
+      height: 70px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: #777;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+    }
+
+    .nav-item span {
+      font-size: 21px;
+    }
+
+    .nav-item.active {
+      color: #ff7929;
+      font-weight: bold;
+    }
+
+    /* TOAST */
+
+    .toast {
+      position: fixed;
+      bottom: 85px;
+      right: 50%;
+      transform: translateX(50%);
+      background: #222;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: none;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 370px) {
+      .hero h2 {
+        font-size: 21px;
+      }
+
+      .categories {
+        gap: 7px;
+      }
+
+      .category {
+        min-height: 92px;
+        font-size: 10px;
+      }
+
+      .brand h1 {
+        font-size: 19px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -19,23 +369,21 @@
   <header class="container">
 
     <div class="brand">
-
       <div class="logo">V</div>
 
       <div>
         <h1>VEXORA</h1>
         <p>بازار هوشمند خرید و فروش</p>
       </div>
-
     </div>
 
     <div class="header-icons">
 
-      <!-- Notifications -->
+      <!-- NOTIFICATIONS -->
 
       <button class="icon-button"
-        aria-label="اعلان‌ها"
-        onclick="openNotifications()">
+        onclick="openNotifications()"
+        aria-label="اعلان‌ها">
 
         <svg viewBox="0 0 24 24">
           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
@@ -44,11 +392,11 @@
 
       </button>
 
-      <!-- Profile -->
+      <!-- PROFILE -->
 
       <button class="icon-button"
-        aria-label="پروفایل"
-        onclick="openProfile()">
+        onclick="openProfile()"
+        aria-label="پروفایل">
 
         <svg viewBox="0 0 24 24">
           <circle cx="12" cy="8" r="4"/>
@@ -66,7 +414,6 @@
 
   <main class="container">
 
-
     <!-- HERO -->
 
     <section class="hero">
@@ -83,7 +430,6 @@
         آگهی مورد نظرت رو پیدا کن یا کالای خودت رو برای فروش قرار بده.
       </p>
 
-
       <!-- SEARCH -->
 
       <div class="search-box">
@@ -91,37 +437,27 @@
         <span>⌕</span>
 
         <input
-          type="search"
           id="searchInput"
+          type="search"
           placeholder="دنبال چی می‌گردی؟"
-          oninput="searchItems()">
+          oninput="searchItems()"
+        >
 
       </div>
-
 
       <!-- CITY -->
 
       <button class="city-button" onclick="chooseCity()">
-
-        📍
-
-        <span id="cityName">
-          انتخاب شهر یا محدوده
-        </span>
-
+        📍 <span id="cityName">انتخاب شهر یا محدوده</span>
       </button>
-
 
       <!-- POST AD -->
 
       <button class="main-button" onclick="goToPost()">
-
         ＋ ثبت آگهی
-
       </button>
 
     </section>
-
 
 
     <!-- CATEGORIES -->
@@ -132,94 +468,59 @@
         دسته‌بندی‌ها
       </h3>
 
-
       <div class="categories">
-
 
         <button class="category"
           onclick="selectCategory(this,'موبایل')">
-
           <span class="category-icon">📱</span>
-
           موبایل
-
         </button>
-
 
         <button class="category"
           onclick="selectCategory(this,'کامپیوتر')">
-
           <span class="category-icon">💻</span>
-
           کامپیوتر
-
         </button>
-
 
         <button class="category"
           onclick="selectCategory(this,'خودرو')">
-
           <span class="category-icon">🚗</span>
-
           خودرو
-
         </button>
-
 
         <button class="category"
           onclick="selectCategory(this,'املاک')">
-
           <span class="category-icon">🏠</span>
-
           املاک
-
         </button>
-
 
         <button class="category"
           onclick="selectCategory(this,'خانه')">
-
           <span class="category-icon">🛋️</span>
-
           خانه
-
         </button>
-
 
         <button class="category"
           onclick="selectCategory(this,'پوشاک')">
-
           <span class="category-icon">👕</span>
-
           پوشاک
-
         </button>
-
 
         <button class="category"
           onclick="selectCategory(this,'لوازم شخصی')">
-
           <span class="category-icon">⌚</span>
-
           لوازم شخصی
-
         </button>
-
 
         <button class="category"
           onclick="openOther()">
-
           <span class="category-icon">☷</span>
-
           سایر
-
         </button>
-
 
       </div>
 
     </section>
-
 
 
     <!-- LATEST ADS -->
@@ -228,26 +529,18 @@
 
       <div class="latest-header">
 
-        <h3>
-          جدیدترین آگهی‌ها
-        </h3>
+        <h3>جدیدترین آگهی‌ها</h3>
 
-        <button
-          class="filter-button"
+        <button class="filter-button"
           onclick="notify('فیلتر آگهی‌ها')">
-
           ☷
-
         </button>
 
       </div>
 
-
       <div class="empty-state" id="emptyState">
 
-        <div class="empty-icon">
-          📦
-        </div>
+        <div class="empty-icon">📦</div>
 
         <h3 id="emptyTitle">
           هنوز آگهی ثبت نشده
@@ -257,74 +550,46 @@
           اولین آگهی VEXORA رو ثبت کن!
         </p>
 
-        <button
-          class="first-ad"
-          onclick="goToPost()">
-
+        <button class="first-ad" onclick="goToPost()">
           ثبت اولین آگهی
-
         </button>
 
       </div>
 
     </section>
 
-
   </main>
-
 
 
   <!-- BOTTOM NAVIGATION -->
 
   <nav class="bottom-nav">
 
-
-    <button
-      class="nav-item active"
+    <button class="nav-item active"
       onclick="navAction('آگهی‌ها',this)">
-
       <span>▦</span>
-
       آگهی‌ها
-
     </button>
 
-
-    <button
-      class="nav-item"
+    <button class="nav-item"
       onclick="navAction('دسته‌ها',this)">
-
       <span>▤</span>
-
       دسته‌ها
-
     </button>
 
-
-    <button
-      class="nav-item"
+    <button class="nav-item"
       onclick="goToPost()">
-
       <span>⊕</span>
-
       ثبت آگهی
-
     </button>
 
-
-    <button
-      class="nav-item"
+    <button class="nav-item"
       onclick="openProfile()">
-
       <span>♙</span>
-
       پروفایل
-
     </button>
-
 
   </nav>
-
 
 
   <!-- TOAST -->
@@ -332,11 +597,9 @@
   <div class="toast" id="toast"></div>
 
 
-
   <!-- JAVASCRIPT -->
 
   <script>
-
 
     // MESSAGE
 
@@ -345,17 +608,13 @@
       const toast = document.getElementById("toast");
 
       toast.textContent = message;
-
       toast.style.display = "block";
 
-      setTimeout(function() {
-
+      setTimeout(() => {
         toast.style.display = "none";
-
       }, 2200);
 
     }
-
 
 
     // NOTIFICATIONS
@@ -367,7 +626,6 @@
     }
 
 
-
     // PROFILE
 
     function openProfile() {
@@ -375,7 +633,6 @@
       notify("صفحه پروفایل به‌زودی فعال می‌شود.");
 
     }
-
 
 
     // CITY
@@ -394,25 +651,21 @@
     }
 
 
-
     // POST AD
 
     function goToPost() {
 
-      notify("صفحه ثبت آگهی به‌زودی فعال می‌شود.");
+      notify("صفحه ثبت آگهی به‌زودی متصل می‌شود.");
 
     }
-
 
 
     // CATEGORY
 
     function selectCategory(element, category) {
 
-      document.querySelectorAll(".category").forEach(function(item) {
-
+      document.querySelectorAll(".category").forEach(item => {
         item.classList.remove("active");
-
       });
 
       element.classList.add("active");
@@ -422,15 +675,13 @@
     }
 
 
-
-    // OTHER CATEGORIES
+    // OTHER
 
     function openOther() {
 
       notify("دسته سایر انتخاب شد.");
 
     }
-
 
 
     // SEARCH
@@ -443,7 +694,7 @@
       const title =
         document.getElementById("emptyTitle");
 
-      if (value.length > 0) {
+      if (value) {
 
         title.textContent = "نتیجه‌ای برای نمایش وجود ندارد";
 
@@ -456,15 +707,12 @@
     }
 
 
-
-    // BOTTOM NAVIGATION
+    // NAVIGATION
 
     function navAction(name, element) {
 
-      document.querySelectorAll(".nav-item").forEach(function(item) {
-
+      document.querySelectorAll(".nav-item").forEach(item => {
         item.classList.remove("active");
-
       });
 
       element.classList.add("active");
@@ -473,9 +721,7 @@
 
     }
 
-
   </script>
 
 </body>
-
 </html>
