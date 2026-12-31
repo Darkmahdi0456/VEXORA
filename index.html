@@ -3,133 +3,501 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f5f2">
-  <title>VEXORA | بازار آنلاین</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="theme-color" content="#171717">
+  <title>VEXORA | بازار هوشمند خرید و فروش</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f5f5;
+      color: #171717;
+      padding-bottom: 85px;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(100% - 28px, 720px);
+      margin: auto;
+    }
+
+    header {
+      height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      background: #171717;
+      color: #ff7929;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      color: #777;
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 17px;
+      font-size: 22px;
+    }
+
+    .hero {
+      background: #171717;
+      color: white;
+      border-radius: 23px;
+      padding: 24px 19px;
+      margin: 10px 0 27px;
+    }
+
+    .market-label {
+      display: inline-block;
+      color: #ff7929;
+      background: #30251e;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      margin-bottom: 17px;
+    }
+
+    .hero h2 {
+      font-size: 25px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .hero-description {
+      color: #ccc;
+      font-size: 12px;
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      background: white;
+      color: #777;
+      border-radius: 12px;
+      padding: 0 14px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      background: transparent;
+      color: #171717;
+    }
+
+    .city-button {
+      width: 100%;
+      margin-top: 12px;
+      height: 48px;
+      border: 1px solid #444;
+      border-radius: 12px;
+      background: #292929;
+      color: white;
+      text-align: right;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+
+    .main-button {
+      background: #ff7929;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      width: 100%;
+      height: 51px;
+      margin-top: 13px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .section-title {
+      font-size: 17px;
+      margin-bottom: 17px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .category {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 15px;
+      min-height: 103px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      color: #333;
+      font-size: 11px;
+      transition: .2s;
+    }
+
+    .category:active,
+    .category.active {
+      border-color: #ff7929;
+      background: #fff7f1;
+    }
+
+    .category-icon {
+      font-size: 27px;
+    }
+
+    .latest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .latest-header h3 {
+      font-size: 17px;
+    }
+
+    .filter-button {
+      border: none;
+      background: white;
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 17px;
+    }
+
+    .empty-state {
+      background: white;
+      border-radius: 17px;
+      padding: 28px 15px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .empty-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 17px;
+    }
+
+    .first-ad {
+      background: #ff7929;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      padding: 12px 23px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: white;
+      border-top: 1px solid #eee;
+      height: 70px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: #777;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+    }
+
+    .nav-item span {
+      font-size: 21px;
+    }
+
+    .nav-item.active {
+      color: #ff7929;
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 85px;
+      right: 50%;
+      transform: translateX(50%);
+      background: #222;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: none;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 370px) {
+      .hero h2 {
+        font-size: 21px;
+      }
+
+      .categories {
+        gap: 7px;
+      }
+
+      .category {
+        min-height: 92px;
+        font-size: 10px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="topbar">
-  <div class="search-box">
-    <button id="cityButton" class="city-button">📍 سراسر ایران</button>
-    <input id="searchInput" type="search" placeholder="جست‌وجو آگهی">
-    <button id="searchButton" class="search-icon">⌕</button>
-  </div>
-</header>
-
-<main>
-  <section class="categories" id="categories">
-    <div class="category-grid" id="categoryList"></div>
-  </section>
-
-  <section class="listings-section">
-    <div class="section-heading">
-      <h2>جدیدترین آگهی‌ها</h2>
-      <button id="sortButton">☷</button>
+  <header class="container">
+    <div class="brand">
+      <div class="logo">V</div>
+      <div>
+        <h1>VEXORA</h1>
+        <p>بازار هوشمند خرید و فروش</p>
+      </div>
     </div>
 
-    <div id="listingGrid" class="listing-grid"></div>
-
-    <div id="emptyState" class="empty-state">
-      <div class="empty-icon">⌕</div>
-      <h3>هنوز آگهی ثبت نشده</h3>
-      <p>اولین آگهی را در VEXORA ثبت کن!</p>
+    <div class="header-icons">
+      <span onclick="notify('اعلان‌ها')">♧</span>
+      <span onclick="notify('پروفایل')">♙</span>
     </div>
-  </section>
-</main>
+  </header>
 
-<nav class="bottom-nav">
-  <button class="nav-item" id="navAds">
-    <span>▣</span>
-    <small>آگهی‌ها</small>
-  </button>
+  <main class="container">
 
-  <button class="nav-item" id="navCategories">
-    <span>▦</span>
-    <small>دسته‌ها</small>
-  </button>
+    <section class="hero">
+      <span class="market-label">VEXORA MARKET</span>
 
-  <button class="nav-item add-nav" id="navAdd">
-    <span>＋</span>
-    <small>ثبت آگهی</small>
-  </button>
+      <h2>هر چیزی، برای خرید و فروش!</h2>
 
-  <button class="nav-item" id="navProfile">
-    <span>♙</span>
-    <small>پروفایل</small>
-  </button>
-</nav>
+      <p class="hero-description">
+        آگهی مورد نظرت رو پیدا کن یا کالای خودت رو برای فروش قرار بده.
+      </p>
 
-<!-- فرم ثبت آگهی -->
-<div class="modal" id="adModal">
-  <div class="modal-content">
-    <button class="close-button" data-close="adModal">×</button>
-    <h2>ثبت آگهی جدید</h2>
-
-    <form id="adForm">
-      <label>عنوان آگهی</label>
-      <input id="titleField" required maxlength="100" placeholder="مثلاً فروش گوشی">
-
-      <label>دسته‌بندی</label>
-      <select id="categoryField" required></select>
-
-      <label>شهر</label>
-      <input id="adCity" required placeholder="نام شهر">
-
-      <label>قیمت (تومان)</label>
-      <input id="priceField" type="number" min="0" placeholder="قیمت">
-
-      <label>توضیحات</label>
-      <textarea id="descField" required maxlength="2000" placeholder="توضیحات آگهی..."></textarea>
-
-      <button class="primary-button" type="submit">انتشار آگهی</button>
-    </form>
-  </div>
-</div>
-
-<!-- پروفایل و ورود -->
-<div class="modal" id="profileModal">
-  <div class="modal-content">
-    <button class="close-button" data-close="profileModal">×</button>
-    <h2 id="profileTitle">حساب کاربری</h2>
-
-    <div id="authArea">
-      <div class="auth-tabs">
-        <button id="loginTab" class="active">ورود</button>
-        <button id="registerTab">ثبت‌نام</button>
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="دنبال چی می‌گردی؟"
+          oninput="searchItems()"
+        >
       </div>
 
-      <form id="authForm">
-        <label>ایمیل</label>
-        <input id="emailField" type="email" required placeholder="ایمیل">
+      <button class="city-button" onclick="chooseCity()">
+        📍 <span id="cityName">انتخاب شهر یا محدوده</span>
+      </button>
 
-        <label>رمز عبور</label>
-        <input id="passwordField" type="password" minlength="8" required placeholder="حداقل ۸ کاراکتر">
+      <button class="main-button" onclick="goToPost()">
+        ＋ ثبت آگهی
+      </button>
+    </section>
 
-        <button class="primary-button" id="authSubmit" type="submit">ورود</button>
-      </form>
-    </div>
+    <section>
+      <h3 class="section-title">دسته‌بندی‌ها</h3>
 
-    <div id="userArea" hidden>
-      <p id="userEmail"></p>
-      <h3>آگهی‌های من</h3>
-      <div id="myListings"></div>
-      <button class="secondary-button" id="logoutButton">خروج از حساب</button>
-    </div>
-  </div>
-</div>
+      <div class="categories">
 
-<!-- جزئیات آگهی -->
-<div class="modal" id="detailModal">
-  <div class="modal-content">
-    <button class="close-button" data-close="detailModal">×</button>
-    <div id="detailContent"></div>
-  </div>
-</div>
+        <button class="category" onclick="selectCategory(this,'موبایل')">
+          <span class="category-icon">📱</span>
+          موبایل
+        </button>
 
-<div id="toast" class="toast"></div>
+        <button class="category" onclick="selectCategory(this,'کامپیوتر')">
+          <span class="category-icon">💻</span>
+          کامپیوتر
+        </button>
 
-<script src="script.js"></script>
+        <button class="category" onclick="selectCategory(this,'خودرو')">
+          <span class="category-icon">🚗</span>
+          خودرو
+        </button>
+
+        <button class="category" onclick="selectCategory(this,'املاک')">
+          <span class="category-icon">🏠</span>
+          املاک
+        </button>
+
+        <button class="category" onclick="selectCategory(this,'خانه')">
+          <span class="category-icon">🛋️</span>
+          خانه
+        </button>
+
+        <button class="category" onclick="selectCategory(this,'پوشاک')">
+          <span class="category-icon">👕</span>
+          پوشاک
+        </button>
+
+        <button class="category" onclick="selectCategory(this,'لوازم شخصی')">
+          <span class="category-icon">⌚</span>
+          لوازم شخصی
+        </button>
+
+        <button class="category" onclick="openOther()">
+          <span class="category-icon">☷</span>
+          سایر
+        </button>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="latest-header">
+        <h3>جدیدترین آگهی‌ها</h3>
+        <button class="filter-button" onclick="notify('فیلتر آگهی‌ها')">☷</button>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📦</div>
+        <h3>هنوز آگهی ثبت نشده</h3>
+        <p>اولین آگهی VEXORA رو ثبت کن!</p>
+        <button class="first-ad" onclick="goToPost()">
+          ثبت اولین آگهی
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="navAction('آگهی‌ها',this)">
+      <span>▦</span>
+      آگهی‌ها
+    </button>
+
+    <button class="nav-item" onclick="navAction('دسته‌ها',this)">
+      <span>▤</span>
+      دسته‌ها
+    </button>
+
+    <button class="nav-item" onclick="goToPost()">
+      <span style="color:#ff7929">⊕</span>
+      ثبت آگهی
+    </button>
+
+    <button class="nav-item" onclick="navAction('پروفایل',this)">
+      <span>♙</span>
+      پروفایل
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function notify(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.style.display = "block";
+
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2200);
+    }
+
+    function chooseCity() {
+      const city = prompt("نام شهر خود را وارد کن:");
+      if (city && city.trim()) {
+        document.getElementById("cityName").textContent = city.trim();
+      }
+    }
+
+    function goToPost() {
+      notify("صفحه ثبت آگهی به‌زودی متصل می‌شود.");
+    }
+
+    function selectCategory(element, category) {
+      document.querySelectorAll(".category").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      element.classList.add("active");
+      notify("دسته انتخاب‌شده: " + category);
+    }
+
+    function openOther() {
+      notify("دسته سایر انتخاب شد.");
+    }
+
+    function searchItems() {
+      const value = document.getElementById("searchInput").value.trim();
+      if (value) {
+        document.getElementById("emptyState").querySelector("h3").textContent =
+          "نتیجه‌ای برای نمایش وجود ندارد";
+      } else {
+        document.getElementById("emptyState").querySelector("h3").textContent =
+          "هنوز آگهی ثبت نشده";
+      }
+    }
+
+    function navAction(name, element) {
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      element.classList.add("active");
+      notify(name);
+    }
+  </script>
+
 </body>
 </html>
